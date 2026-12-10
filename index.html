@@ -904,100 +904,133 @@
         © 2026 <a href="https://github.com/wlakos/wlakos/blob/main/README.md" target="_self" style="color: #C7F284; text-decoration: none; transition: 0.2s;" onmouseover="this.style.opacity='0.85';" onmouseout="this.style.opacity='1';">ΜΣΜΣΧ DeFi Protocol</a>. <a href="https://github.com/wlakos/memes-assets/blob/main/verification.md" target="_self" style="color: #C7F284; text-decoration: none; transition: 0.2s;" onmouseover="this.style.opacity='0.85';" onmouseout="this.style.opacity='1';">All rights reserved.</a> Support Official Team Contact: <a href="mailto:30051977wlakos@gmail.com" style="color: #C7F284; text-decoration: none; transition: 0.2s;" onmouseover="this.style.opacity='0.85';" onmouseout="this.style.opacity='1';">30051977wlakos@gmail.com</a> | Ecosystem: <a href="https://memex.gg" target="_self" style="color: #C7F284; text-decoration: none; transition: 0.2s;" onmouseover="this.style.opacity='0.85';" onmouseout="this.style.opacity='1';">app.memex.gg</a>
     </div>
 
-    <!-- 🔥 ИЗОЛИРОВАННЫЙ МОДУЛЬ ОГНЯ ДЛЯ ЛОГОТИПА (НЕ ТРОГАЕТ ВЁРСТКУ ШАПКИ) -->
+    <!-- 🔥 НАСТОЯЩИЕ ЖИВЫЕ ЯЗЫКИ ПЛАМЕНИ ДЛЯ ЛОГОТИПА (НЕ ТРОГАЕТ ВЁРСТКУ ШАПКИ) -->
 <style>
     #logo-anchor {
         position: relative !important;
         display: inline-block !important;
-        padding-bottom: 6px !important;
-        text-shadow: 0 2px 10px rgba(0, 255, 163, 0.35) !important;
+        padding-bottom: 4px !important;
+        z-index: 5;
     }
 
-    .memex-fire-glow {
+    /* Контейнер пламени строго под буквами */
+    .memex-real-fire {
         position: absolute;
-        left: 0;
-        right: 0;
-        bottom: 0px;
-        height: 14px;
+        left: -4px;
+        right: -4px;
+        bottom: -2px;
+        height: 26px;
         pointer-events: none;
-        z-index: 0;
-        filter: blur(4px);
-        background: 
-            radial-gradient(ellipse at 15% 100%, #00FFA3 0%, transparent 65%),
-            radial-gradient(ellipse at 38% 100%, #C7F284 0%, transparent 70%),
-            radial-gradient(ellipse at 62% 100%, #00FFA3 0%, transparent 65%),
-            radial-gradient(ellipse at 85% 100%, #C7F284 0%, transparent 70%);
-        background-size: 120% 140%;
-        animation: memexFireWave 2.4s ease-in-out infinite alternate;
+        z-index: -1;
+        filter: url(#memex-flame-filter) drop-shadow(0 0 6px rgba(0, 255, 163, 0.5));
+        overflow: visible;
     }
 
-    .memex-fire-sparks {
+    /* Отдельные языки пламени */
+    .flame-tongue {
         position: absolute;
-        left: 4px;
-        right: 4px;
-        bottom: 2px;
-        height: 18px;
-        pointer-events: none;
-        z-index: 1;
-        overflow: hidden;
-        mask-image: linear-gradient(to top, rgba(0,0,0,1) 20%, rgba(0,0,0,0) 100%);
-        -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,1) 20%, rgba(0,0,0,0) 100%);
+        bottom: 0;
+        border-radius: 50% 50% 20% 20% / 75% 75% 25% 25%;
+        transform-origin: bottom center;
+        animation: tongueFlicker ease-in-out infinite alternate;
     }
 
-    .memex-fire-sparks::before,
-    .memex-fire-sparks::after {
-        content: "";
+    /* Внешний слой пламени (изумрудно-лаймовый) */
+    .flame-outer {
+        background: linear-gradient(to top, #00FFA3 0%, #C7F284 65%, transparent 100%);
+        opacity: 0.9;
+    }
+
+    /* Внутреннее горячее ядро (ярко-белое / салатовое) */
+    .flame-core {
+        background: linear-gradient(to top, #FFFFFF 0%, #C7F284 70%, transparent 100%);
+        opacity: 0.95;
+    }
+
+    /* Оторвавшиеся капли пламени, улетающие вверх (как на SimpleSwap) */
+    .flame-drop {
         position: absolute;
-        bottom: -6px;
-        left: 0;
-        width: 100%;
-        height: 22px;
-        background-image: 
-            radial-gradient(circle, #C7F284 2px, transparent 3px),
-            radial-gradient(circle, #00FFA3 2.5px, transparent 4px),
-            radial-gradient(circle, #FFFFFF 1.5px, transparent 2.5px),
-            radial-gradient(circle, #C7F284 2px, transparent 3.5px);
-        background-size: 28px 22px, 36px 22px, 22px 22px, 32px 22px;
-        background-position: 0 0, 12px 4px, 6px 2px, 18px 5px;
-        animation: memexFireRise 1.6s linear infinite;
-        opacity: 0.85;
+        bottom: 8px;
+        width: 4px;
+        height: 7px;
+        background: #C7F284;
+        border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%;
+        animation: dropFlyUp linear infinite;
+        opacity: 0;
     }
 
-    .memex-fire-sparks::after {
-        animation-duration: 2.1s;
-        animation-delay: -0.8s;
-        background-position: 10px 2px, 22px 0, 14px 5px, 4px 3px;
-        opacity: 0.65;
+    @keyframes tongueFlicker {
+        0%   { transform: scaleY(0.8) scaleX(1.05) skewX(-6deg); }
+        35%  { transform: scaleY(1.15) scaleX(0.9) skewX(5deg); }
+        70%  { transform: scaleY(0.92) scaleX(1.02) skewX(-4deg); }
+        100% { transform: scaleY(1.25) scaleX(0.85) skewX(7deg); }
     }
 
-    @keyframes memexFireWave {
-        0%   { transform: scaleY(0.85) skewX(-3deg); opacity: 0.75; }
-        50%  { transform: scaleY(1.15) skewX(3deg);  opacity: 1; }
-        100% { transform: scaleY(0.95) skewX(-2deg); opacity: 0.85; }
-    }
-
-    @keyframes memexFireRise {
-        0%   { transform: translateY(6px) scale(1); }
-        100% { transform: translateY(-14px) scale(0.7); }
+    @keyframes dropFlyUp {
+        0%   { transform: translateY(0) scale(1); opacity: 0; }
+        25%  { opacity: 1; }
+        100% { transform: translateY(-28px) scale(0.2); opacity: 0; }
     }
 </style>
+
+<!-- Невидимый SVG-фильтр, который делает края огня живыми и извилистыми -->
+<svg width="0" height="0" style="position: absolute; pointer-events: none;">
+    <defs>
+        <filter id="memex-flame-filter" x="-20%" y="-40%" width="140%" height="160%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.04 0.12" numOctaves="3" seed="2" result="noise">
+                <animate attributeName="baseFrequency" dur="3s" values="0.04 0.12; 0.06 0.16; 0.04 0.12" repeatCount="indefinite" />
+            </feTurbulence>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+    </defs>
+</svg>
 
 <script>
     window.addEventListener('DOMContentLoaded', () => {
         const logo = document.getElementById('logo-anchor');
-        if (!logo || logo.querySelector('.memex-fire-glow')) return;
+        if (!logo || logo.querySelector('.memex-real-fire')) return;
 
-        const glow = document.createElement('span');
-        glow.className = 'memex-fire-glow';
+        const fireBox = document.createElement('span');
+        fireBox.className = 'memex-real-fire';
 
-        const sparks = document.createElement('span');
-        sparks.className = 'memex-fire-sparks';
+        // Создаём 9 языков пламени разной высоты и скорости вдоль всей ширины слова
+        const tongues = [
+            { left: '4%',  w: 22, h: 18, dur: 0.7, delay: 0.0, core: false },
+            { left: '14%', w: 28, h: 24, dur: 0.9, delay: 0.2, core: true  },
+            { left: '26%', w: 24, h: 20, dur: 0.6, delay: 0.4, core: false },
+            { left: '38%', w: 30, h: 26, dur: 0.85, delay: 0.1, core: true },
+            { left: '50%', w: 25, h: 21, dur: 0.75, delay: 0.3, core: false },
+            { left: '62%', w: 28, h: 25, dur: 0.95, delay: 0.15, core: true },
+            { left: '74%', w: 22, h: 19, dur: 0.65, delay: 0.35, core: false },
+            { left: '84%', w: 26, h: 22, dur: 0.8, delay: 0.25, core: true  },
+            { left: '92%', w: 18, h: 16, dur: 0.7, delay: 0.05, core: false }
+        ];
 
-        logo.appendChild(glow);
-        logo.appendChild(sparks);
+        tongues.forEach(t => {
+            const el = document.createElement('span');
+            el.className = 'flame-tongue ' + (t.core ? 'flame-core' : 'flame-outer');
+            el.style.left = t.left;
+            el.style.width = t.w + 'px';
+            el.style.height = t.h + 'px';
+            el.style.animationDuration = t.dur + 's';
+            el.style.animationDelay = '-' + t.delay + 's';
+            fireBox.appendChild(el);
+        });
+
+        // Добавляем 4 отрывающиеся язычка-капли, которые взлетают вверх
+        [18, 42, 68, 86].forEach((pos, idx) => {
+            const drop = document.createElement('span');
+            drop.className = 'flame-drop';
+            drop.style.left = pos + '%';
+            drop.style.animationDuration = (1.1 + idx * 0.25) + 's';
+            drop.style.animationDelay = (idx * 0.35) + 's';
+            fireBox.appendChild(drop);
+        });
+
+        logo.appendChild(fireBox);
     });
 </script>
-<!-- 🔥 КОНЕЦ МОДУЛЯ ОГНЯ -->
+<!-- 🔥 КОНЕЦ МОДУЛЯ ЖИВОГО ПЛАМЕНИ -->
 
 </body>
 </html>
