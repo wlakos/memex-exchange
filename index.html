@@ -904,29 +904,29 @@
         © 2026 <a href="https://github.com/wlakos/wlakos/blob/main/README.md" target="_self" style="color: #C7F284; text-decoration: none; transition: 0.2s;" onmouseover="this.style.opacity='0.85';" onmouseout="this.style.opacity='1';">ΜΣΜΣΧ DeFi Protocol</a>. <a href="https://github.com/wlakos/memes-assets/blob/main/verification.md" target="_self" style="color: #C7F284; text-decoration: none; transition: 0.2s;" onmouseover="this.style.opacity='0.85';" onmouseout="this.style.opacity='1';">All rights reserved.</a> Support Official Team Contact: <a href="mailto:30051977wlakos@gmail.com" style="color: #C7F284; text-decoration: none; transition: 0.2s;" onmouseover="this.style.opacity='0.85';" onmouseout="this.style.opacity='1';">30051977wlakos@gmail.com</a> | Ecosystem: <a href="https://memex.gg" target="_self" style="color: #C7F284; text-decoration: none; transition: 0.2s;" onmouseover="this.style.opacity='0.85';" onmouseout="this.style.opacity='1';">app.memex.gg</a>
     </div>
 
-    <!-- 🔥 НАСТОЯЩИЕ ЖИВЫЕ ЯЗЫКИ ПЛАМЕНИ ДЛЯ ЛОГОТИПА (НЕ ТРОГАЕТ ВЁРСТКУ ШАПКИ) -->
+    <!-- 🔥 КОМПАКТНЫЙ ОГОНЬ В СТИЛЕ SIMPLESWAP (НЕ ТРОГАЕТ ВЁРСТКУ ШАПКИ) -->
 <style>
     #logo-anchor {
         position: relative !important;
         display: inline-block !important;
-        padding-bottom: 4px !important;
+        padding-bottom: 5px !important;
         z-index: 5;
     }
 
-    /* Контейнер пламени строго под буквами */
+    /* Контейнер компактного пламени строго под буквами */
     .memex-real-fire {
         position: absolute;
-        left: -4px;
-        right: -4px;
+        left: 2px;
+        right: 2px;
         bottom: -2px;
-        height: 26px;
+        height: 14px;
         pointer-events: none;
         z-index: -1;
-        filter: url(#memex-flame-filter) drop-shadow(0 0 6px rgba(0, 255, 163, 0.5));
+        filter: url(#memex-flame-filter) drop-shadow(0 0 5px rgba(255, 61, 0, 0.65));
         overflow: visible;
     }
 
-    /* Отдельные языки пламени */
+    /* Отдельные компактные языки пламени */
     .flame-tongue {
         position: absolute;
         bottom: 0;
@@ -935,52 +935,52 @@
         animation: tongueFlicker ease-in-out infinite alternate;
     }
 
-    /* Внешний слой пламени (изумрудно-лаймовый) */
+    /* Внешний слой пламени (огненно-красный / оранжевый как на SimpleSwap) */
     .flame-outer {
-        background: linear-gradient(to top, #00FFA3 0%, #C7F284 65%, transparent 100%);
-        opacity: 0.9;
+        background: linear-gradient(to top, #FF2A00 0%, #FF6D00 65%, transparent 100%);
+        opacity: 0.92;
     }
 
-    /* Внутреннее горячее ядро (ярко-белое / салатовое) */
+    /* Внутреннее горячее ядро (ярко-оранжевое / жёлтое) */
     .flame-core {
-        background: linear-gradient(to top, #FFFFFF 0%, #C7F284 70%, transparent 100%);
+        background: linear-gradient(to top, #FFAB00 0%, #FF5200 75%, transparent 100%);
         opacity: 0.95;
     }
 
-    /* Оторвавшиеся капли пламени, улетающие вверх (как на SimpleSwap) */
+    /* Мелкие капли пламени, улетающие вверх */
     .flame-drop {
         position: absolute;
-        bottom: 8px;
-        width: 4px;
-        height: 7px;
-        background: #C7F284;
+        bottom: 4px;
+        width: 2.5px;
+        height: 4.5px;
+        background: #FF5722;
         border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%;
         animation: dropFlyUp linear infinite;
         opacity: 0;
     }
 
     @keyframes tongueFlicker {
-        0%   { transform: scaleY(0.8) scaleX(1.05) skewX(-6deg); }
-        35%  { transform: scaleY(1.15) scaleX(0.9) skewX(5deg); }
-        70%  { transform: scaleY(0.92) scaleX(1.02) skewX(-4deg); }
-        100% { transform: scaleY(1.25) scaleX(0.85) skewX(7deg); }
+        0%   { transform: scaleY(0.8) scaleX(1.05) skewX(-5deg); }
+        35%  { transform: scaleY(1.1) scaleX(0.92) skewX(4deg); }
+        70%  { transform: scaleY(0.9) scaleX(1.02) skewX(-4deg); }
+        100% { transform: scaleY(1.2) scaleX(0.88) skewX(6deg); }
     }
 
     @keyframes dropFlyUp {
         0%   { transform: translateY(0) scale(1); opacity: 0; }
         25%  { opacity: 1; }
-        100% { transform: translateY(-28px) scale(0.2); opacity: 0; }
+        100% { transform: translateY(-18px) scale(0.2); opacity: 0; }
     }
 </style>
 
-<!-- Невидимый SVG-фильтр, который делает края огня живыми и извилистыми -->
+<!-- Невидимый SVG-фильтр для живых изгибов пламени -->
 <svg width="0" height="0" style="position: absolute; pointer-events: none;">
     <defs>
         <filter id="memex-flame-filter" x="-20%" y="-40%" width="140%" height="160%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.04 0.12" numOctaves="3" seed="2" result="noise">
-                <animate attributeName="baseFrequency" dur="3s" values="0.04 0.12; 0.06 0.16; 0.04 0.12" repeatCount="indefinite" />
+            <feTurbulence type="fractalNoise" baseFrequency="0.06 0.16" numOctaves="3" seed="2" result="noise">
+                <animate attributeName="baseFrequency" dur="3s" values="0.06 0.16; 0.08 0.20; 0.06 0.16" repeatCount="indefinite" />
             </feTurbulence>
-            <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" xChannelSelector="R" yChannelSelector="G" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G" />
         </filter>
     </defs>
 </svg>
@@ -993,17 +993,17 @@
         const fireBox = document.createElement('span');
         fireBox.className = 'memex-real-fire';
 
-        // Создаём 9 языков пламени разной высоты и скорости вдоль всей ширины слова
+        // Компактные языки пламени (уменьшены в 2 раза по высоте и ширине)
         const tongues = [
-            { left: '4%',  w: 22, h: 18, dur: 0.7, delay: 0.0, core: false },
-            { left: '14%', w: 28, h: 24, dur: 0.9, delay: 0.2, core: true  },
-            { left: '26%', w: 24, h: 20, dur: 0.6, delay: 0.4, core: false },
-            { left: '38%', w: 30, h: 26, dur: 0.85, delay: 0.1, core: true },
-            { left: '50%', w: 25, h: 21, dur: 0.75, delay: 0.3, core: false },
-            { left: '62%', w: 28, h: 25, dur: 0.95, delay: 0.15, core: true },
-            { left: '74%', w: 22, h: 19, dur: 0.65, delay: 0.35, core: false },
-            { left: '84%', w: 26, h: 22, dur: 0.8, delay: 0.25, core: true  },
-            { left: '92%', w: 18, h: 16, dur: 0.7, delay: 0.05, core: false }
+            { left: '3%',  w: 12, h: 9,  dur: 0.7,  delay: 0.0,  core: false },
+            { left: '14%', w: 15, h: 12, dur: 0.9,  delay: 0.2,  core: true  },
+            { left: '26%', w: 13, h: 10, dur: 0.6,  delay: 0.4,  core: false },
+            { left: '38%', w: 16, h: 13, dur: 0.85, delay: 0.1,  core: true  },
+            { left: '50%', w: 13, h: 10, dur: 0.75, delay: 0.3,  core: false },
+            { left: '62%', w: 15, h: 12, dur: 0.95, delay: 0.15, core: true  },
+            { left: '74%', w: 12, h: 9,  dur: 0.65, delay: 0.35, core: false },
+            { left: '84%', w: 14, h: 11, dur: 0.8,  delay: 0.25, core: true  },
+            { left: '91%', w: 10, h: 8,  dur: 0.7,  delay: 0.05, core: false }
         ];
 
         tongues.forEach(t => {
@@ -1017,20 +1017,20 @@
             fireBox.appendChild(el);
         });
 
-        // Добавляем 4 отрывающиеся язычка-капли, которые взлетают вверх
+        // 4 мелкие капли пламени, улетающие вверх
         [18, 42, 68, 86].forEach((pos, idx) => {
             const drop = document.createElement('span');
             drop.className = 'flame-drop';
             drop.style.left = pos + '%';
-            drop.style.animationDuration = (1.1 + idx * 0.25) + 's';
-            drop.style.animationDelay = (idx * 0.35) + 's';
+            drop.style.animationDuration = (1.0 + idx * 0.2) + 's';
+            drop.style.animationDelay = (idx * 0.3) + 's';
             fireBox.appendChild(drop);
         });
 
         logo.appendChild(fireBox);
     });
 </script>
-<!-- 🔥 КОНЕЦ МОДУЛЯ ЖИВОГО ПЛАМЕНИ -->
+<!-- 🔥 КОНЕЦ МОДУЛЯ ОГНЯ -->
 
 </body>
 </html>
