@@ -978,7 +978,7 @@
     <defs>
         <filter id="memex-flame-filter" x="-20%" y="-40%" width="140%" height="160%">
             <feTurbulence type="fractalNoise" baseFrequency="0.06 0.16" numOctaves="3" seed="2" result="noise">
-                <animate attributeName="baseFrequency" dur="3s" values="0.06 0.16; 0.08 0.20; 0.06 0.16" repeatCount="indefinite" />
+                <animate attributeName="baseFrequency" dur="6s" values="0.06 0.16; 0.08 0.20; 0.06 0.16" repeatCount="indefinite" />
             </feTurbulence>
             <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G" />
         </filter>
@@ -995,15 +995,15 @@
 
         // Компактные языки пламени (уменьшены в 2 раза по высоте и ширине)
         const tongues = [
-            { left: '3%',  w: 12, h: 9,  dur: 0.7,  delay: 0.0,  core: false },
-            { left: '14%', w: 15, h: 12, dur: 0.9,  delay: 0.2,  core: true  },
-            { left: '26%', w: 13, h: 10, dur: 0.6,  delay: 0.4,  core: false },
-            { left: '38%', w: 16, h: 13, dur: 0.85, delay: 0.1,  core: true  },
-            { left: '50%', w: 13, h: 10, dur: 0.75, delay: 0.3,  core: false },
-            { left: '62%', w: 15, h: 12, dur: 0.95, delay: 0.15, core: true  },
-            { left: '74%', w: 12, h: 9,  dur: 0.65, delay: 0.35, core: false },
-            { left: '84%', w: 14, h: 11, dur: 0.8,  delay: 0.25, core: true  },
-            { left: '91%', w: 10, h: 8,  dur: 0.7,  delay: 0.05, core: false }
+    { left: '3%',  w: 12, h: 9,  dur: 1.8, delay: 0.0, core: false },
+    { left: '14%', w: 15, h: 12, dur: 2.2, delay: 0.4, core: true  },
+    { left: '26%', w: 13, h: 10, dur: 1.6, delay: 0.8, core: false },
+    { left: '38%', w: 16, h: 13, dur: 2.1, delay: 0.2, core: true  },
+    { left: '50%', w: 13, h: 10, dur: 1.9, delay: 0.6, core: false },
+    { left: '62%', w: 15, h: 12, dur: 2.4, delay: 0.3, core: true  },
+    { left: '74%', w: 12, h: 9,  dur: 1.7, delay: 0.7, core: false },
+    { left: '84%', w: 14, h: 11, dur: 2.0, delay: 0.5, core: true  },
+    { left: '91%', w: 10, h: 8,  dur: 1.8, delay: 0.1, core: false }
         ];
 
         tongues.forEach(t => {
@@ -1022,7 +1022,7 @@
             const drop = document.createElement('span');
             drop.className = 'flame-drop';
             drop.style.left = pos + '%';
-            drop.style.animationDuration = (1.0 + idx * 0.2) + 's';
+            drop.style.animationDuration = (2.2 + idx * 0.4) + 's';
             drop.style.animationDelay = (idx * 0.3) + 's';
             fireBox.appendChild(drop);
         });
