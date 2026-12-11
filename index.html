@@ -1199,54 +1199,74 @@
 </script>
 <!-- ⚡ КОНЕЦ МОДУЛЯ ЭЛЕКТРОРАЗРЯДА -->
 
-<!-- 👆 ИЗОЛИРОВАННЫЙ МОДУЛЬ ТАКТИЛЬНОЙ ПРОСАДКИ ДЛЯ КНОПОК ОБМЕННИКОВ -->
+<!-- 👆 ЕДИНЫЙ МОДУЛЬ ТАКТИЛЬНОЙ ПРОСАДКИ ДЛЯ ВСЕХ КНОПОК (0.97) -->
 <style>
     .quick-stars-btn {
         transition: transform 0.09s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease-in-out, border-color 0.3s ease-in-out !important;
         touch-action: manipulation;
     }
 
+    #logo-anchor,
+    header .status,
+    .sub-nav-center-block a,
+    .contract-link-wrapper {
+        display: inline-block;
+        transition: transform 0.09s cubic-bezier(0.22, 1, 0.36, 1) !important;
+        touch-action: manipulation;
+    }
+
     .quick-stars-btn:active,
-    .quick-stars-btn.tap-press {
+    .quick-stars-btn.tap-press,
+    #logo-anchor:active,
+    #logo-anchor.tap-press,
+    header .status:active,
+    header .status.tap-press,
+    .sub-nav-center-block a:active,
+    .sub-nav-center-block a.tap-press,
+    .contract-link-wrapper:active,
+    .contract-link-wrapper.tap-press {
         transform: scale(0.97) !important;
     }
 </style>
 
 <script>
     (function () {
-        function initTapPress() {
-            const buttons = document.querySelectorAll('.quick-stars-btn');
-            buttons.forEach(function (btn) {
-                if (btn.dataset.tapPressBound) return;
-                btn.dataset.tapPressBound = '1';
+        function initAllTapPress() {
+            const targets = document.querySelectorAll(
+                '.quick-stars-btn, #logo-anchor, header .status, .sub-nav-center-block a, .contract-link-wrapper'
+            );
+
+            targets.forEach(function (el) {
+                if (el.dataset.tapPressBound) return;
+                el.dataset.tapPressBound = '1';
 
                 let timer = null;
 
-                btn.addEventListener('pointerdown', function () {
+                el.addEventListener('pointerdown', function () {
                     clearTimeout(timer);
-                    btn.classList.add('tap-press');
+                    el.classList.add('tap-press');
                     timer = setTimeout(function () {
-                        btn.classList.remove('tap-press');
+                        el.classList.remove('tap-press');
                     }, 90);
                 });
 
                 ['pointercancel', 'pointerleave'].forEach(function (evt) {
-                    btn.addEventListener(evt, function () {
+                    el.addEventListener(evt, function () {
                         clearTimeout(timer);
-                        btn.classList.remove('tap-press');
+                        el.classList.remove('tap-press');
                     });
                 });
             });
         }
 
         if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', initTapPress);
+            document.addEventListener('DOMContentLoaded', initAllTapPress);
         } else {
-            initTapPress();
+            initAllTapPress();
         }
     })();
 </script>
-<!-- 👆 КОНЕЦ МОДУЛЯ ТАКТИЛЬНОЙ ПРОСАДКИ -->
+<!-- 👆 КОНЕЦ ЕДИНОГО МОДУЛЯ ТАКТИЛЬНОЙ ПРОСАДКИ -->
 
 </body>
 </html>
