@@ -1199,5 +1199,54 @@
 </script>
 <!-- ⚡ КОНЕЦ МОДУЛЯ ЭЛЕКТРОРАЗРЯДА -->
 
+<!-- 👆 ИЗОЛИРОВАННЫЙ МОДУЛЬ ТАКТИЛЬНОЙ ПРОСАДКИ ДЛЯ КНОПОК ОБМЕННИКОВ -->
+<style>
+    .quick-stars-btn {
+        transition: transform 0.09s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease-in-out, border-color 0.3s ease-in-out !important;
+        touch-action: manipulation;
+    }
+
+    .quick-stars-btn:active,
+    .quick-stars-btn.tap-press {
+        transform: scale(0.98) !important;
+    }
+</style>
+
+<script>
+    (function () {
+        function initTapPress() {
+            const buttons = document.querySelectorAll('.quick-stars-btn');
+            buttons.forEach(function (btn) {
+                if (btn.dataset.tapPressBound) return;
+                btn.dataset.tapPressBound = '1';
+
+                let timer = null;
+
+                btn.addEventListener('pointerdown', function () {
+                    clearTimeout(timer);
+                    btn.classList.add('tap-press');
+                    timer = setTimeout(function () {
+                        btn.classList.remove('tap-press');
+                    }, 90);
+                });
+
+                ['pointercancel', 'pointerleave'].forEach(function (evt) {
+                    btn.addEventListener(evt, function () {
+                        clearTimeout(timer);
+                        btn.classList.remove('tap-press');
+                    });
+                });
+            });
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initTapPress);
+        } else {
+            initTapPress();
+        }
+    })();
+</script>
+<!-- 👆 КОНЕЦ МОДУЛЯ ТАКТИЛЬНОЙ ПРОСАДКИ -->
+
 </body>
 </html>
