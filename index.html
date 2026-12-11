@@ -1271,7 +1271,7 @@
 </script>
 <!-- 👆 КОНЕЦ ЕДИНОГО МОДУЛЯ ТАКТИЛЬНОЙ ПРОСАДКИ -->
 
-    <!-- 🐱 ИЗОЛИРОВАННЫЙ МОДУЛЬ: КОТ-ПАСХАЛКА ЗА КНОПКАМИ ОБМЕННИКА -->
+   <!-- 🐱 ИЗОЛИРОВАННЫЙ МОДУЛЬ: КОТ ЗА КНОПКАМИ И НАД ΜΣΜΣΧ DeFi -->
 <style>
     .swap-wrapper {
         overflow: visible !important;
@@ -1292,32 +1292,14 @@
         transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
     }
 
-    .memex-peek-cat.side-top {
-        transform: translateY(14px);
-    }
+    .memex-peek-cat.side-top { transform: translateY(14px); }
+    .memex-peek-cat.side-top.is-peeking { opacity: 1; transform: translateY(0); }
 
-    .memex-peek-cat.side-top.is-peeking {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    .memex-peek-cat.side-right { transform: translateX(-16px) rotate(90deg); }
+    .memex-peek-cat.side-right.is-peeking { opacity: 1; transform: translateX(0) rotate(90deg); }
 
-    .memex-peek-cat.side-right {
-        transform: translateX(-16px) rotate(90deg);
-    }
-
-    .memex-peek-cat.side-right.is-peeking {
-        opacity: 1;
-        transform: translateX(0) rotate(90deg);
-    }
-
-    .memex-peek-cat.side-left {
-        transform: translateX(16px) rotate(-90deg);
-    }
-
-    .memex-peek-cat.side-left.is-peeking {
-        opacity: 1;
-        transform: translateX(0) rotate(-90deg);
-    }
+    .memex-peek-cat.side-left { transform: translateX(16px) rotate(-90deg); }
+    .memex-peek-cat.side-left.is-peeking { opacity: 1; transform: translateX(0) rotate(-90deg); }
 
     .memex-cat-eye {
         transform-box: fill-box;
@@ -1334,11 +1316,12 @@
 <script>
     (function () {
         function initPeekCat() {
-            const wrapper = document.querySelector('.swap-wrapper');
-            const buttons = wrapper ? wrapper.querySelectorAll('.quick-stars-btn') : [];
-            if (!wrapper || !buttons.length || wrapper.querySelector('.memex-peek-cat')) return;
+            const buttons = Array.from(document.querySelectorAll('.swap-wrapper .quick-stars-btn'));
+            const logo = document.getElementById('logo-anchor');
+            const spots = logo ? buttons.concat([logo]) : buttons;
+            if (!spots.length || document.querySelector('.memex-peek-cat')) return;
 
-            wrapper.insertAdjacentHTML(
+            document.body.insertAdjacentHTML(
                 'beforeend',
                 '<div class="memex-peek-cat side-top" aria-hidden="true">' +
                     '<svg viewBox="0 0 44 36" width="44" height="36">' +
@@ -1356,19 +1339,21 @@
                 '</div>'
             );
 
-            const cat = wrapper.querySelector('.memex-peek-cat');
+            const cat = document.querySelector('.memex-peek-cat');
             let lastIdx = -1;
 
             function peekOnce() {
-                let idx = Math.floor(Math.random() * buttons.length);
-                if (buttons.length > 1 && idx === lastIdx) {
-                    idx = (idx + 1) % buttons.length;
-                }
+                let idx = Math.floor(Math.random() * spots.length);
+                if (spots.length > 1 && idx === lastIdx) idx = (idx + 1) % spots.length;
                 lastIdx = idx;
 
-                const btn = buttons[idx];
-                const narrowScreen = window.innerWidth < 500;
-                const modes = narrowScreen
+                const el = spots[idx];
+                const r = el.getBoundingClientRect();
+                const sx = window.scrollX;
+                const sy = window.scrollY;
+                const isLogo = el === logo;
+
+                const modes = isLogo || window.innerWidth < 500
                     ? ['top']
                     : (idx === 0 ? ['top', 'left', 'right'] : ['left', 'right']);
                 const mode = modes[Math.floor(Math.random() * modes.length)];
@@ -1377,28 +1362,25 @@
 
                 if (mode === 'top') {
                     cat.classList.add('side-top');
-                    cat.style.left = Math.round(btn.offsetLeft + 24 + Math.random() * Math.max(20, btn.offsetWidth - 92)) + 'px';
-                    cat.style.top = (btn.offsetTop - 25) + 'px';
+                    const maxShift = Math.max(0, r.width - 44);
+                    cat.style.left = Math.round(r.left + sx + (isLogo ? maxShift / 2 : 24 + Math.random() * Math.max(10, maxShift - 48))) + 'px';
+                    cat.style.top = Math.round(r.top + sy - (isLogo ? 22 : 25)) + 'px';
                 } else if (mode === 'right') {
                     cat.classList.add('side-right');
-                    cat.style.left = (btn.offsetLeft + btn.offsetWidth - 13) + 'px';
-                    cat.style.top = Math.round(btn.offsetTop + Math.max(6, (btn.offsetHeight - 36) / 2)) + 'px';
+                    cat.style.left = Math.round(r.right + sx - 13) + 'px';
+                    cat.style.top = Math.round(r.top + sy + Math.max(6, (r.height - 36) / 2)) + 'px';
                 } else {
                     cat.classList.add('side-left');
-                    cat.style.left = (btn.offsetLeft - 31) + 'px';
-                    cat.style.top = Math.round(btn.offsetTop + Math.max(6, (btn.offsetHeight - 36) / 2)) + 'px';
+                    cat.style.left = Math.round(r.left + sx - 31) + 'px';
+                    cat.style.top = Math.round(r.top + sy + Math.max(6, (r.height - 36) / 2)) + 'px';
                 }
 
                 void cat.offsetWidth;
                 cat.classList.add('is-peeking');
 
                 const stayMs = 2200 + Math.random() * 1400;
-                setTimeout(function () {
-                    cat.classList.remove('is-peeking');
-                }, stayMs);
-
-                const nextMs = 9000 + Math.random() * 9000;
-                setTimeout(peekOnce, stayMs + nextMs);
+                setTimeout(function () { cat.classList.remove('is-peeking'); }, stayMs);
+                setTimeout(peekOnce, stayMs + 9000 + Math.random() * 9000);
             }
 
             setTimeout(peekOnce, 5000);
