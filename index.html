@@ -1271,7 +1271,7 @@
 </script>
 <!-- 👆 КОНЕЦ ЕДИНОГО МОДУЛЯ ТАКТИЛЬНОЙ ПРОСАДКИ -->
 
-   <!-- 🐱 КОТ-ПАСХАЛКА: ШАПКА, НАВИГАЦИЯ, SWAP HUB И ΜΣΜΣΧ 🏆 -->
+   <!-- 🐱 КОТ-ПАСХАЛКА: СЛУЧАЙНЫЙ ПОРЯДОК + НАКЛОН ГОЛОВЫ -->
 <style>
     .memex-peek-cat {
         position: absolute !important;
@@ -1280,14 +1280,15 @@
         height: 36px;
         pointer-events: none;
         opacity: 0;
-        transform: translateY(10px);
+        transform: translateY(10px) rotate(var(--cat-tilt, 0deg));
+        transform-origin: bottom center;
         transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
         filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.65));
     }
 
     .memex-peek-cat.is-peeking {
         opacity: 1;
-        transform: translateY(0);
+        transform: translateY(0) rotate(var(--cat-tilt, 0deg));
     }
 
     .memex-cat-eye {
@@ -1351,17 +1352,24 @@
             );
 
             const cat = document.querySelector('.memex-peek-cat');
-            let idx = 0;
+            const tilts = [-10, -6, 0, 6, 10];
+            let lastIdx = -1;
 
             function peekOnce() {
-                const el = spots[idx % spots.length];
-                idx += 1;
+                let idx = Math.floor(Math.random() * spots.length);
+                if (spots.length > 1 && idx === lastIdx) {
+                    idx = (idx + 1) % spots.length;
+                }
+                lastIdx = idx;
 
+                const el = spots[idx];
                 const r = el.getBoundingClientRect();
                 const sx = window.scrollX;
                 const sy = window.scrollY;
+                const tilt = tilts[Math.floor(Math.random() * tilts.length)];
 
                 cat.classList.remove('is-peeking');
+                cat.style.setProperty('--cat-tilt', tilt + 'deg');
                 cat.style.left = Math.round(r.left + sx + (r.width - 44) / 2) + 'px';
                 cat.style.top = Math.round(r.top + sy - 26) + 'px';
 
