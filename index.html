@@ -1271,5 +1271,147 @@
 </script>
 <!-- 👆 КОНЕЦ ЕДИНОГО МОДУЛЯ ТАКТИЛЬНОЙ ПРОСАДКИ -->
 
+    <!-- 🐱 ИЗОЛИРОВАННЫЙ МОДУЛЬ: КОТ-ПАСХАЛКА ЗА КНОПКАМИ ОБМЕННИКА -->
+<style>
+    .swap-wrapper {
+        overflow: visible !important;
+    }
+
+    .swap-wrapper > * {
+        position: relative;
+        z-index: 2;
+    }
+
+    .memex-peek-cat {
+        position: absolute !important;
+        z-index: 1 !important;
+        width: 44px;
+        height: 36px;
+        pointer-events: none;
+        opacity: 0;
+        transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+
+    .memex-peek-cat.side-top {
+        transform: translateY(14px);
+    }
+
+    .memex-peek-cat.side-top.is-peeking {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .memex-peek-cat.side-right {
+        transform: translateX(-16px) rotate(90deg);
+    }
+
+    .memex-peek-cat.side-right.is-peeking {
+        opacity: 1;
+        transform: translateX(0) rotate(90deg);
+    }
+
+    .memex-peek-cat.side-left {
+        transform: translateX(16px) rotate(-90deg);
+    }
+
+    .memex-peek-cat.side-left.is-peeking {
+        opacity: 1;
+        transform: translateX(0) rotate(-90deg);
+    }
+
+    .memex-cat-eye {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: memexCatBlink 4.2s infinite;
+    }
+
+    @keyframes memexCatBlink {
+        0%, 46%, 50%, 94%, 100% { transform: scaleY(1); }
+        48%, 96% { transform: scaleY(0.12); }
+    }
+</style>
+
+<script>
+    (function () {
+        function initPeekCat() {
+            const wrapper = document.querySelector('.swap-wrapper');
+            const buttons = wrapper ? wrapper.querySelectorAll('.quick-stars-btn') : [];
+            if (!wrapper || !buttons.length || wrapper.querySelector('.memex-peek-cat')) return;
+
+            wrapper.insertAdjacentHTML(
+                'beforeend',
+                '<div class="memex-peek-cat side-top" aria-hidden="true">' +
+                    '<svg viewBox="0 0 44 36" width="44" height="36">' +
+                        '<path d="M8 22 L11 4 L20 14 L24 14 L33 4 L36 22 C38 28 36 36 22 36 C8 36 6 28 8 22 Z" fill="#0B0D14" stroke="#2D334A" stroke-width="1.4"/>' +
+                        '<path d="M12 16 L13 9 L17 14 Z" fill="#1F2937"/>' +
+                        '<path d="M32 16 L31 9 L27 14 Z" fill="#1F2937"/>' +
+                        '<ellipse class="memex-cat-eye" cx="16.5" cy="22" rx="2.7" ry="2.2" fill="#C7F284"/>' +
+                        '<ellipse class="memex-cat-eye" cx="27.5" cy="22" rx="2.7" ry="2.2" fill="#C7F284"/>' +
+                        '<circle cx="16.5" cy="22" r="1" fill="#090A0E"/>' +
+                        '<circle cx="27.5" cy="22" r="1" fill="#090A0E"/>' +
+                        '<path d="M20.5 26 L23.5 26 L22 28 Z" fill="#00FFA3"/>' +
+                        '<circle cx="13" cy="33" r="3.4" fill="#0B0D14" stroke="#2D334A" stroke-width="1.2"/>' +
+                        '<circle cx="31" cy="33" r="3.4" fill="#0B0D14" stroke="#2D334A" stroke-width="1.2"/>' +
+                    '</svg>' +
+                '</div>'
+            );
+
+            const cat = wrapper.querySelector('.memex-peek-cat');
+            let lastIdx = -1;
+
+            function peekOnce() {
+                let idx = Math.floor(Math.random() * buttons.length);
+                if (buttons.length > 1 && idx === lastIdx) {
+                    idx = (idx + 1) % buttons.length;
+                }
+                lastIdx = idx;
+
+                const btn = buttons[idx];
+                const narrowScreen = window.innerWidth < 500;
+                const modes = narrowScreen
+                    ? ['top']
+                    : (idx === 0 ? ['top', 'left', 'right'] : ['left', 'right']);
+                const mode = modes[Math.floor(Math.random() * modes.length)];
+
+                cat.classList.remove('is-peeking', 'side-top', 'side-left', 'side-right');
+
+                if (mode === 'top') {
+                    cat.classList.add('side-top');
+                    cat.style.left = Math.round(btn.offsetLeft + 24 + Math.random() * Math.max(20, btn.offsetWidth - 92)) + 'px';
+                    cat.style.top = (btn.offsetTop - 25) + 'px';
+                } else if (mode === 'right') {
+                    cat.classList.add('side-right');
+                    cat.style.left = (btn.offsetLeft + btn.offsetWidth - 13) + 'px';
+                    cat.style.top = Math.round(btn.offsetTop + Math.max(6, (btn.offsetHeight - 36) / 2)) + 'px';
+                } else {
+                    cat.classList.add('side-left');
+                    cat.style.left = (btn.offsetLeft - 31) + 'px';
+                    cat.style.top = Math.round(btn.offsetTop + Math.max(6, (btn.offsetHeight - 36) / 2)) + 'px';
+                }
+
+                void cat.offsetWidth;
+                cat.classList.add('is-peeking');
+
+                const stayMs = 2200 + Math.random() * 1400;
+                setTimeout(function () {
+                    cat.classList.remove('is-peeking');
+                }, stayMs);
+
+                const nextMs = 9000 + Math.random() * 9000;
+                setTimeout(peekOnce, stayMs + nextMs);
+            }
+
+            setTimeout(peekOnce, 5000);
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initPeekCat);
+        } else {
+            initPeekCat();
+        }
+    })();
+</script>
+<!-- 🐱 КОНЕЦ МОДУЛЯ КОТА-ПАСХАЛКИ -->
+
 </body>
 </html>
