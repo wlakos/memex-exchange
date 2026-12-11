@@ -1271,7 +1271,7 @@
 </script>
 <!-- 👆 КОНЕЦ ЕДИНОГО МОДУЛЯ ТАКТИЛЬНОЙ ПРОСАДКИ -->
 
-  <!-- 🐱 КОТ-ПАСХАЛКА: ВАРИАНТ 1 — ЛАПКИ С КОГОТКАМИ -->
+ <!-- 🐱 КОТ-ПАСХАЛКА: ВАРИАНТ 2 — ТОЛЬКО УШИ И ГЛАЗА -->
 <style>
     .memex-peek-cat {
         position: absolute !important;
@@ -1280,6 +1280,7 @@
         height: 36px;
         pointer-events: none;
         opacity: 0;
+        clip-path: inset(0 0 11px 0);
         transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
         filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.65));
     }
@@ -1346,10 +1347,6 @@
                         '<circle cx="16.5" cy="22" r="1" fill="#090A0E"/>' +
                         '<circle cx="27.5" cy="22" r="1" fill="#090A0E"/>' +
                         '<path d="M20.5 26 L23.5 26 L22 28 Z" fill="#00FFA3"/>' +
-                        '<circle cx="13" cy="32.5" r="3.8" fill="#0B0D14" stroke="#2D334A" stroke-width="1.2"/>' +
-                        '<circle cx="31" cy="32.5" r="3.8" fill="#0B0D14" stroke="#2D334A" stroke-width="1.2"/>' +
-                        '<path d="M11 33.2 L11 35.4 M13 33.6 L13 35.8 M15 33.2 L15 35.4" stroke="#C7F284" stroke-width="1.1" stroke-linecap="round"/>' +
-                        '<path d="M29 33.2 L29 35.4 M31 33.6 L31 35.8 M33 33.2 L33 35.4" stroke="#C7F284" stroke-width="1.1" stroke-linecap="round"/>' +
                     '</svg>' +
                 '</div>'
             );
@@ -1383,12 +1380,12 @@
 
                 if (mode === 'top') {
                     cat.style.left = Math.round(r.left + sx + (r.width - 44) / 2) + 'px';
-                    cat.style.top = Math.round(r.top + sy - 26) + 'px';
+                    cat.style.top = Math.round(r.top + sy - 25) + 'px';
                 } else if (mode === 'right') {
-                    cat.style.left = Math.round(r.right + sx - 10) + 'px';
+                    cat.style.left = Math.round(r.right + sx - 11) + 'px';
                     cat.style.top = Math.round(r.top + sy + (r.height - 36) / 2) + 'px';
                 } else {
-                    cat.style.left = Math.round(r.left + sx - 34) + 'px';
+                    cat.style.left = Math.round(r.left + sx - 33) + 'px';
                     cat.style.top = Math.round(r.top + sy + (r.height - 36) / 2) + 'px';
                 }
 
@@ -1413,7 +1410,7 @@
         }
     })();
 </script>
-<!-- 🐱 КОНЕЦ ВАРИАНТА 1 -->
+<!-- 🐱 КОНЕЦ ВАРИАНТА 2 -->
 
 </body>
 </html>
