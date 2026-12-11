@@ -1199,7 +1199,7 @@
 </script>
 <!-- ⚡ КОНЕЦ МОДУЛЯ ЭЛЕКТРОРАЗРЯДА -->
 
-<!-- 👆 ЕДИНЫЙ МОДУЛЬ ТАКТИЛЬНОЙ ПРОСАДКИ ДЛЯ ВСЕХ КНОПОК (0.97) -->
+<!-- 👆 ЕДИНЫЙ МОДУЛЬ ТАКТИЛЬНОЙ ПРОСАДКИ ДЛЯ ВСЕХ КНОПОК И ПОДВАЛА (0.97) -->
 <style>
     .quick-stars-btn {
         transition: transform 0.09s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease-in-out, border-color 0.3s ease-in-out !important;
@@ -1209,7 +1209,8 @@
     #logo-anchor,
     header .status,
     .sub-nav-center-block a,
-    .contract-link-wrapper {
+    .contract-link-wrapper,
+    .footer-fixed a {
         display: inline-block;
         transition: transform 0.09s cubic-bezier(0.22, 1, 0.36, 1) !important;
         touch-action: manipulation;
@@ -1224,7 +1225,9 @@
     .sub-nav-center-block a:active,
     .sub-nav-center-block a.tap-press,
     .contract-link-wrapper:active,
-    .contract-link-wrapper.tap-press {
+    .contract-link-wrapper.tap-press,
+    .footer-fixed a:active,
+    .footer-fixed a.tap-press {
         transform: scale(0.97) !important;
     }
 </style>
@@ -1233,7 +1236,7 @@
     (function () {
         function initAllTapPress() {
             const targets = document.querySelectorAll(
-                '.quick-stars-btn, #logo-anchor, header .status, .sub-nav-center-block a, .contract-link-wrapper'
+                '.quick-stars-btn, #logo-anchor, header .status, .sub-nav-center-block a, .contract-link-wrapper, .footer-fixed a'
             );
 
             targets.forEach(function (el) {
