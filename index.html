@@ -1042,5 +1042,158 @@
 </script>
 <!-- 🔥 КОНЕЦ МОДУЛЯ НАДУВНЫХ ШАРИКОВ -->
 
+             <!-- ⚡ ИЗОЛИРОВАННЫЙ МОДУЛЬ ЭЛЕКТРОРАЗРЯДА ДЛЯ OFFICIAL SWAP HUB -->
+<style>
+    .terminator-arc-host {
+        position: relative !important;
+        overflow: visible !important;
+    }
+
+    .terminator-arc-svg {
+        position: absolute;
+        inset: -10px -12px;
+        width: calc(100% + 24px);
+        height: calc(100% + 20px);
+        pointer-events: none;
+        z-index: 6;
+        overflow: visible;
+    }
+
+    .terminator-arc-outer {
+        fill: none;
+        stroke: #38BDF8;
+        stroke-width: 3.4;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        opacity: 0;
+        filter: drop-shadow(0 0 6px #38BDF8) drop-shadow(0 0 12px rgba(199, 242, 132, 0.45));
+    }
+
+    .terminator-arc-core {
+        fill: none;
+        stroke: #FFFFFF;
+        stroke-width: 1.3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        opacity: 0;
+    }
+
+    .terminator-arc-branch {
+        fill: none;
+        stroke: #7DD3FC;
+        stroke-width: 1.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        opacity: 0;
+        filter: drop-shadow(0 0 5px #38BDF8);
+    }
+
+    .terminator-arc-host.arc-strike > div {
+        text-shadow: 0 0 10px rgba(125, 211, 252, 0.75), 0 0 18px rgba(199, 242, 132, 0.35);
+        transition: text-shadow 0.08s linear;
+    }
+</style>
+
+<script>
+    window.addEventListener('DOMContentLoaded', () => {
+        const banner = Array.from(document.querySelectorAll('div')).find((el) => {
+            const first = el.firstElementChild;
+            return (
+                first &&
+                first.textContent.trim().toUpperCase() === 'OFFICIAL SWAP HUB' &&
+                el.children.length === 2
+            );
+        });
+
+        if (!banner || banner.querySelector('.terminator-arc-svg')) return;
+
+        banner.classList.add('terminator-arc-host');
+
+        const svgNS = 'http://w3.org';
+        const svg = document.createElementNS(svgNS, 'svg');
+        svg.setAttribute('class', 'terminator-arc-svg');
+        svg.setAttribute('viewBox', '0 0 420 72');
+        svg.setAttribute('preserveAspectRatio', 'none');
+        svg.setAttribute('aria-hidden', 'true');
+
+        const outer = document.createElementNS(svgNS, 'path');
+        outer.setAttribute('class', 'terminator-arc-outer');
+
+        const core = document.createElementNS(svgNS, 'path');
+        core.setAttribute('class', 'terminator-arc-core');
+
+        const branch = document.createElementNS(svgNS, 'path');
+        branch.setAttribute('class', 'terminator-arc-branch');
+
+        svg.appendChild(outer);
+        svg.appendChild(core);
+        svg.appendChild(branch);
+        banner.appendChild(svg);
+
+        function buildBolt() {
+            const startX = 45 + Math.random() * 220;
+            const span = 85 + Math.random() * 115;
+            const endX = Math.min(395, startX + span);
+            const steps = 6;
+
+            let x = startX;
+            let y = 12 + Math.random() * 44;
+            let mainD = `M ${x.toFixed(1)} ${y.toFixed(1)}`;
+            let forkPoint = null;
+
+            for (let i = 1; i <= steps; i++) {
+                x = startX + ((endX - startX) * i) / steps + (Math.random() - 0.5) * 14;
+                y = Math.max(6, Math.min(66, y + (Math.random() - 0.5) * 28));
+                mainD += ` L ${x.toFixed(1)} ${y.toFixed(1)}`;
+                if (i === 3) forkPoint = { x, y };
+            }
+
+            let branchD = '';
+            if (forkPoint) {
+                const bx1 = forkPoint.x + 12 + Math.random() * 20;
+                const by1 = Math.max(4, Math.min(68, forkPoint.y + (Math.random() - 0.5) * 26));
+                const bx2 = bx1 + 10 + Math.random() * 18;
+                const by2 = Math.max(4, Math.min(68, by1 + (Math.random() - 0.5) * 22));
+                branchD = `M ${forkPoint.x.toFixed(1)} ${forkPoint.y.toFixed(1)} L ${bx1.toFixed(1)} ${by1.toFixed(1)} L ${bx2.toFixed(1)} ${by2.toFixed(1)}`;
+            }
+
+            return { mainD, branchD };
+        }
+
+        function flash(opacity) {
+            outer.style.opacity = opacity;
+            core.style.opacity = opacity;
+            branch.style.opacity = opacity * 0.85;
+            banner.classList.toggle('arc-strike', opacity > 0);
+        }
+
+        function triggerArc() {
+            const bolt1 = buildBolt();
+            outer.setAttribute('d', bolt1.mainD);
+            core.setAttribute('d', bolt1.mainD);
+            branch.setAttribute('d', bolt1.branchD);
+
+            flash(1);
+            setTimeout(() => flash(0), 65);
+
+            setTimeout(() => {
+                const bolt2 = buildBolt();
+                outer.setAttribute('d', bolt2.mainD);
+                core.setAttribute('d', bolt2.mainD);
+                branch.setAttribute('d', bolt2.branchD);
+                flash(0.9);
+            }, 125);
+
+            setTimeout(() => flash(0), 195);
+
+            const nextDelay = 3800 + Math.random() * 3400;
+            setTimeout(triggerArc, nextDelay);
+        }
+
+        setTimeout(triggerArc, 1600);
+    });
+</script>
+<!-- ⚡ КОНЕЦ МОДУЛЯ ЭЛЕКТРОРАЗРЯДА -->
+
 </body>
 </html>
