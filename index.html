@@ -1271,7 +1271,7 @@
 </script>
 <!-- 👆 КОНЕЦ ЕДИНОГО МОДУЛЯ ТАКТИЛЬНОЙ ПРОСАДКИ -->
 
- <!-- 🐱 КОТ-ПАСХАЛКА: ЧЁТКИЙ ВЫЕЗД И ЧЁТКИЙ УХОД ЗА КРАЙ -->
+ <!-- 🐱 КОТ-ПАСХАЛКА: ШАПКА, SWAP HUB, ROUTER И ОБМЕННИКИ -->
 <style>
     .memex-peek-cat {
         position: absolute !important;
@@ -1324,9 +1324,6 @@
             if (document.querySelector('.memex-peek-cat')) return;
 
             const logo = document.getElementById('logo-anchor');
-            const contractBtn = document.querySelector('.copy-ca-btn');
-            const whitepaperBtn = document.querySelector('.sub-nav-center-block a[href*="index-en"]');
-            const manifestoBtn = document.querySelector('.sub-nav-center-block a[href*="manifest-en"]');
             const buyBtn = document.querySelector('header .status');
             const hubTitle = Array.from(document.querySelectorAll('div')).find(function (el) {
                 return (
@@ -1334,15 +1331,14 @@
                     el.textContent.trim().toUpperCase() === 'OFFICIAL SWAP HUB'
                 );
             });
+            const routerLink = document.querySelector('.contract-link-wrapper');
             const swapButtons = Array.from(document.querySelectorAll('.swap-wrapper .quick-stars-btn'));
 
             const spots = [
                 logo,
-                contractBtn,
-                whitepaperBtn,
-                manifestoBtn,
                 buyBtn,
-                hubTitle
+                hubTitle,
+                routerLink
             ].filter(Boolean).concat(swapButtons);
 
             if (!spots.length) return;
