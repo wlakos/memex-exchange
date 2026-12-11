@@ -1271,7 +1271,7 @@
 </script>
 <!-- 👆 КОНЕЦ ЕДИНОГО МОДУЛЯ ТАКТИЛЬНОЙ ПРОСАДКИ -->
 
-   <!-- 🐱 КОТ-ПАСХАЛКА: СЛУЧАЙНЫЙ ПОРЯДОК + НАКЛОН ГОЛОВЫ -->
+  <!-- 🐱 КОТ-ПАСХАЛКА: БЕЗ НАКЛОНА, ШАПКА + ВСЕ ОБМЕННИКИ (СВЕРХУ И СБОКУ) -->
 <style>
     .memex-peek-cat {
         position: absolute !important;
@@ -1280,16 +1280,18 @@
         height: 36px;
         pointer-events: none;
         opacity: 0;
-        transform: translateY(10px) rotate(var(--cat-tilt, 0deg));
-        transform-origin: bottom center;
         transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
         filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.65));
     }
 
-    .memex-peek-cat.is-peeking {
-        opacity: 1;
-        transform: translateY(0) rotate(var(--cat-tilt, 0deg));
-    }
+    .memex-peek-cat.side-top { transform: translateY(10px); }
+    .memex-peek-cat.side-top.is-peeking { opacity: 1; transform: translateY(0); }
+
+    .memex-peek-cat.side-right { transform: translateX(-12px) rotate(90deg); }
+    .memex-peek-cat.side-right.is-peeking { opacity: 1; transform: translateX(0) rotate(90deg); }
+
+    .memex-peek-cat.side-left { transform: translateX(12px) rotate(-90deg); }
+    .memex-peek-cat.side-left.is-peeking { opacity: 1; transform: translateX(0) rotate(-90deg); }
 
     .memex-cat-eye {
         transform-box: fill-box;
@@ -1319,7 +1321,7 @@
                     el.textContent.trim().toUpperCase() === 'OFFICIAL SWAP HUB'
                 );
             });
-            const firstBtn = document.querySelector('.swap-wrapper .quick-stars-btn');
+            const swapButtons = Array.from(document.querySelectorAll('.swap-wrapper .quick-stars-btn'));
 
             const spots = [
                 logo,
@@ -1327,15 +1329,14 @@
                 whitepaperBtn,
                 manifestoBtn,
                 buyBtn,
-                hubTitle,
-                firstBtn
-            ].filter(Boolean);
+                hubTitle
+            ].filter(Boolean).concat(swapButtons);
 
             if (!spots.length) return;
 
             document.body.insertAdjacentHTML(
                 'beforeend',
-                '<div class="memex-peek-cat" aria-hidden="true">' +
+                '<div class="memex-peek-cat side-top" aria-hidden="true">' +
                     '<svg viewBox="0 0 44 36" width="44" height="36">' +
                         '<path d="M8 22 L11 4 L20 14 L24 14 L33 4 L36 22 C38 28 36 36 22 36 C8 36 6 28 8 22 Z" fill="#0B0D14" stroke="#2D334A" stroke-width="1.4"/>' +
                         '<path d="M12 16 L13 9 L17 14 Z" fill="#1F2937"/>' +
@@ -1352,7 +1353,6 @@
             );
 
             const cat = document.querySelector('.memex-peek-cat');
-            const tilts = [-10, -6, 0, 6, 10];
             let lastIdx = -1;
 
             function peekOnce() {
@@ -1366,12 +1366,29 @@
                 const r = el.getBoundingClientRect();
                 const sx = window.scrollX;
                 const sy = window.scrollY;
-                const tilt = tilts[Math.floor(Math.random() * tilts.length)];
+                const swapPos = swapButtons.indexOf(el);
 
-                cat.classList.remove('is-peeking');
-                cat.style.setProperty('--cat-tilt', tilt + 'deg');
-                cat.style.left = Math.round(r.left + sx + (r.width - 44) / 2) + 'px';
-                cat.style.top = Math.round(r.top + sy - 26) + 'px';
+                let mode = 'top';
+                if (swapPos > 0 && window.innerWidth >= 500) {
+                    mode = Math.random() < 0.5 ? 'left' : 'right';
+                } else if (swapPos === 0 && window.innerWidth >= 500) {
+                    const m = ['top', 'left', 'right'];
+                    mode = m[Math.floor(Math.random() * m.length)];
+                }
+
+                cat.classList.remove('is-peeking', 'side-top', 'side-left', 'side-right');
+                cat.classList.add('side-' + mode);
+
+                if (mode === 'top') {
+                    cat.style.left = Math.round(r.left + sx + (r.width - 44) / 2) + 'px';
+                    cat.style.top = Math.round(r.top + sy - 26) + 'px';
+                } else if (mode === 'right') {
+                    cat.style.left = Math.round(r.right + sx - 10) + 'px';
+                    cat.style.top = Math.round(r.top + sy + (r.height - 36) / 2) + 'px';
+                } else {
+                    cat.style.left = Math.round(r.left + sx - 34) + 'px';
+                    cat.style.top = Math.round(r.top + sy + (r.height - 36) / 2) + 'px';
+                }
 
                 void cat.offsetWidth;
                 cat.classList.add('is-peeking');
