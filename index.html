@@ -1099,38 +1099,30 @@
 <script>
     (function () {
         function initTerminatorArc() {
-            const banner = Array.from(document.querySelectorAll('div')).find((el) => {
-                const first = el.firstElementChild;
-                return (
-                    first &&
-                    first.textContent.trim().toUpperCase() === 'OFFICIAL SWAP HUB' &&
-                    el.children.length === 2
-                );
-            });
+            const titleEl = Array.from(document.querySelectorAll('div')).find(
+                (el) =>
+                    el.children.length === 0 &&
+                    el.textContent.trim().toUpperCase() === 'OFFICIAL SWAP HUB'
+            );
 
+            const banner = titleEl ? titleEl.parentElement : null;
             if (!banner || banner.querySelector('.terminator-arc-svg')) return;
 
             banner.classList.add('terminator-arc-host');
 
-            const svgNS = 'http://w3.org';
-            const svg = document.createElementNS(svgNS, 'svg');
-            svg.setAttribute('class', 'terminator-arc-svg');
-            svg.setAttribute('viewBox', '0 0 420 72');
-            svg.setAttribute('aria-hidden', 'true');
+            banner.insertAdjacentHTML(
+                'beforeend',
+                '<svg class="terminator-arc-svg" viewBox="0 0 420 72" aria-hidden="true">' +
+                    '<path class="terminator-arc-outer"></path>' +
+                    '<path class="terminator-arc-core"></path>' +
+                    '<path class="terminator-arc-branch"></path>' +
+                '</svg>'
+            );
 
-            const outer = document.createElementNS(svgNS, 'path');
-            outer.setAttribute('class', 'terminator-arc-outer');
-
-            const core = document.createElementNS(svgNS, 'path');
-            core.setAttribute('class', 'terminator-arc-core');
-
-            const branch = document.createElementNS(svgNS, 'path');
-            branch.setAttribute('class', 'terminator-arc-branch');
-
-            svg.appendChild(outer);
-            svg.appendChild(core);
-            svg.appendChild(branch);
-            banner.appendChild(svg);
+            const svg = banner.querySelector('.terminator-arc-svg');
+            const outer = svg.querySelector('.terminator-arc-outer');
+            const core = svg.querySelector('.terminator-arc-core');
+            const branch = svg.querySelector('.terminator-arc-branch');
 
             function buildBolt() {
                 const startX = 45 + Math.random() * 210;
@@ -1140,14 +1132,14 @@
 
                 let x = startX;
                 let y = 12 + Math.random() * 44;
-                let mainD = `M ${x.toFixed(1)} ${y.toFixed(1)}`;
+                let mainD = 'M ' + x.toFixed(1) + ' ' + y.toFixed(1);
                 let forkPoint = null;
 
                 for (let i = 1; i <= steps; i++) {
                     x = startX + ((endX - startX) * i) / steps + (Math.random() - 0.5) * 14;
                     y = Math.max(6, Math.min(66, y + (Math.random() - 0.5) * 28));
-                    mainD += ` L ${x.toFixed(1)} ${y.toFixed(1)}`;
-                    if (i === 3) forkPoint = { x, y };
+                    mainD += ' L ' + x.toFixed(1) + ' ' + y.toFixed(1);
+                    if (i === 3) forkPoint = { x: x, y: y };
                 }
 
                 let branchD = '';
@@ -1156,10 +1148,13 @@
                     const by1 = Math.max(4, Math.min(68, forkPoint.y + (Math.random() - 0.5) * 26));
                     const bx2 = bx1 + 10 + Math.random() * 18;
                     const by2 = Math.max(4, Math.min(68, by1 + (Math.random() - 0.5) * 22));
-                    branchD = `M ${forkPoint.x.toFixed(1)} ${forkPoint.y.toFixed(1)} L ${bx1.toFixed(1)} ${by1.toFixed(1)} L ${bx2.toFixed(1)} ${by2.toFixed(1)}`;
+                    branchD =
+                        'M ' + forkPoint.x.toFixed(1) + ' ' + forkPoint.y.toFixed(1) +
+                        ' L ' + bx1.toFixed(1) + ' ' + by1.toFixed(1) +
+                        ' L ' + bx2.toFixed(1) + ' ' + by2.toFixed(1);
                 }
 
-                return { mainD, branchD };
+                return { mainD: mainD, branchD: branchD };
             }
 
             function flash(opacity) {
@@ -1176,23 +1171,23 @@
                 branch.setAttribute('d', bolt1.branchD);
 
                 flash(1);
-                setTimeout(() => flash(0), 90);
+                setTimeout(function () { flash(0); }, 100);
 
-                setTimeout(() => {
+                setTimeout(function () {
                     const bolt2 = buildBolt();
                     outer.setAttribute('d', bolt2.mainD);
                     core.setAttribute('d', bolt2.mainD);
                     branch.setAttribute('d', bolt2.branchD);
                     flash(0.95);
-                }, 150);
+                }, 160);
 
-                setTimeout(() => flash(0), 250);
+                setTimeout(function () { flash(0); }, 270);
 
                 const nextDelay = 3600 + Math.random() * 3200;
                 setTimeout(triggerArc, nextDelay);
             }
 
-            setTimeout(triggerArc, 900);
+            setTimeout(triggerArc, 800);
         }
 
         if (document.readyState === 'loading') {
