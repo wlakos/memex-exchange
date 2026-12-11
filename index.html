@@ -1271,40 +1271,42 @@
 </script>
 <!-- 👆 КОНЕЦ ЕДИНОГО МОДУЛЯ ТАКТИЛЬНОЙ ПРОСАДКИ -->
 
- <!-- 🐱 КОТ-ПАСХАЛКА: ШАПКА, SWAP HUB, ROUTER И ОБМЕННИКИ -->
+<!-- 🐱 КОТ-ПАСХАЛКА: МАСКА ПО КРАЮ КНОПКИ + БОКА НА ТЕЛЕФОНЕ -->
 <style>
-    .memex-peek-cat {
+    .memex-cat-mask {
         position: absolute !important;
         z-index: 150 !important;
+        overflow: hidden !important;
+        pointer-events: none !important;
+    }
+
+    .memex-peek-cat {
         width: 44px;
         height: 36px;
         pointer-events: none;
-        opacity: 0;
-        clip-path: inset(0 0 100% 0);
-        transition:
-            transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-            clip-path 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-            opacity 0s linear 0.38s;
         filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.65));
+        transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .memex-peek-cat.is-peeking {
-        opacity: 1;
-        clip-path: inset(0 0 11px 0);
-        transition:
-            transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-            clip-path 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-            opacity 0s linear 0s;
+    .memex-cat-mask.side-top { width: 44px; height: 25px; }
+    .memex-cat-mask.side-top .memex-peek-cat { transform: translateY(25px); }
+    .memex-cat-mask.side-top.is-peeking .memex-peek-cat { transform: translateY(0); }
+
+    .memex-cat-mask.side-right { width: 25px; height: 44px; }
+    .memex-cat-mask.side-right .memex-peek-cat {
+        transform: translate(-34px, 4px) rotate(90deg);
+    }
+    .memex-cat-mask.side-right.is-peeking .memex-peek-cat {
+        transform: translate(-9px, 4px) rotate(90deg);
     }
 
-    .memex-peek-cat.side-top { transform: translateY(25px); }
-    .memex-peek-cat.side-top.is-peeking { transform: translateY(0); }
-
-    .memex-peek-cat.side-right { transform: translateX(-25px) rotate(90deg); }
-    .memex-peek-cat.side-right.is-peeking { transform: translateX(0) rotate(90deg); }
-
-    .memex-peek-cat.side-left { transform: translateX(25px) rotate(-90deg); }
-    .memex-peek-cat.side-left.is-peeking { transform: translateX(0) rotate(-90deg); }
+    .memex-cat-mask.side-left { width: 25px; height: 44px; }
+    .memex-cat-mask.side-left .memex-peek-cat {
+        transform: translate(15px, 4px) rotate(-90deg);
+    }
+    .memex-cat-mask.side-left.is-peeking .memex-peek-cat {
+        transform: translate(-10px, 4px) rotate(-90deg);
+    }
 
     .memex-cat-eye {
         transform-box: fill-box;
@@ -1321,7 +1323,7 @@
 <script>
     (function () {
         function initPeekCat() {
-            if (document.querySelector('.memex-peek-cat')) return;
+            if (document.querySelector('.memex-cat-mask')) return;
 
             const logo = document.getElementById('logo-anchor');
             const buyBtn = document.querySelector('header .status');
@@ -1345,64 +1347,85 @@
 
             document.body.insertAdjacentHTML(
                 'beforeend',
-                '<div class="memex-peek-cat side-top" aria-hidden="true">' +
-                    '<svg viewBox="0 0 44 36" width="44" height="36">' +
-                        '<path d="M8 22 L11 4 L20 14 L24 14 L33 4 L36 22 C38 28 36 36 22 36 C8 36 6 28 8 22 Z" fill="#0B0D14" stroke="#2D334A" stroke-width="1.4"/>' +
-                        '<path d="M12 16 L13 9 L17 14 Z" fill="#1F2937"/>' +
-                        '<path d="M32 16 L31 9 L27 14 Z" fill="#1F2937"/>' +
-                        '<ellipse class="memex-cat-eye" cx="16.5" cy="22" rx="2.7" ry="2.2" fill="#C7F284"/>' +
-                        '<ellipse class="memex-cat-eye" cx="27.5" cy="22" rx="2.7" ry="2.2" fill="#C7F284"/>' +
-                        '<circle cx="16.5" cy="22" r="1" fill="#090A0E"/>' +
-                        '<circle cx="27.5" cy="22" r="1" fill="#090A0E"/>' +
-                        '<path d="M20.5 26 L23.5 26 L22 28 Z" fill="#00FFA3"/>' +
-                    '</svg>' +
+                '<div class="memex-cat-mask side-top" aria-hidden="true">' +
+                    '<div class="memex-peek-cat">' +
+                        '<svg viewBox="0 0 44 36" width="44" height="36">' +
+                            '<path d="M8 22 L11 4 L20 14 L24 14 L33 4 L36 22 C38 28 36 36 22 36 C8 36 6 28 8 22 Z" fill="#0B0D14" stroke="#2D334A" stroke-width="1.4"/>' +
+                            '<path d="M12 16 L13 9 L17 14 Z" fill="#1F2937"/>' +
+                            '<path d="M32 16 L31 9 L27 14 Z" fill="#1F2937"/>' +
+                            '<ellipse class="memex-cat-eye" cx="16.5" cy="22" rx="2.7" ry="2.2" fill="#C7F284"/>' +
+                            '<ellipse class="memex-cat-eye" cx="27.5" cy="22" rx="2.7" ry="2.2" fill="#C7F284"/>' +
+                            '<circle cx="16.5" cy="22" r="1" fill="#090A0E"/>' +
+                            '<circle cx="27.5" cy="22" r="1" fill="#090A0E"/>' +
+                            '<path d="M20.5 26 L23.5 26 L22 28 Z" fill="#00FFA3"/>' +
+                        '</svg>' +
+                    '</div>' +
                 '</div>'
             );
 
-            const cat = document.querySelector('.memex-peek-cat');
+            const mask = document.querySelector('.memex-cat-mask');
+            const cat = mask.querySelector('.memex-peek-cat');
+            const previewQueue = [swapButtons[0], routerLink].filter(Boolean);
             let lastIdx = -1;
 
             function peekOnce() {
-                let idx = Math.floor(Math.random() * spots.length);
-                if (spots.length > 1 && idx === lastIdx) {
-                    idx = (idx + 1) % spots.length;
-                }
-                lastIdx = idx;
+                let el;
+                let forceTop = false;
 
-                const el = spots[idx];
+                if (previewQueue.length) {
+                    el = previewQueue.shift();
+                    lastIdx = spots.indexOf(el);
+                    forceTop = true;
+                } else {
+                    let idx = Math.floor(Math.random() * spots.length);
+                    if (spots.length > 1 && idx === lastIdx) {
+                        idx = (idx + 1) % spots.length;
+                    }
+                    lastIdx = idx;
+                    el = spots[idx];
+                }
+
                 const r = el.getBoundingClientRect();
                 const sx = window.scrollX;
                 const sy = window.scrollY;
                 const swapPos = swapButtons.indexOf(el);
 
+                const canLeft = r.left >= 25;
+                const canRight = window.innerWidth - r.right >= 25;
+                const sideModes = [];
+                if (canLeft) sideModes.push('left');
+                if (canRight) sideModes.push('right');
+
                 let mode = 'top';
-                if (swapPos > 0 && window.innerWidth >= 500) {
-                    mode = Math.random() < 0.5 ? 'left' : 'right';
-                } else if (swapPos === 0 && window.innerWidth >= 500) {
-                    const m = ['top', 'left', 'right'];
+                if (!forceTop && swapPos > 0 && sideModes.length) {
+                    mode = sideModes[Math.floor(Math.random() * sideModes.length)];
+                } else if (!forceTop && swapPos === 0) {
+                    const m = ['top'].concat(sideModes);
                     mode = m[Math.floor(Math.random() * m.length)];
                 }
 
-                cat.classList.remove('is-peeking', 'side-top', 'side-left', 'side-right');
-                cat.classList.add('side-' + mode);
+                cat.style.transition = 'none';
+                mask.classList.remove('is-peeking', 'side-top', 'side-left', 'side-right');
+                mask.classList.add('side-' + mode);
 
                 if (mode === 'top') {
-                    cat.style.left = Math.round(r.left + sx + (r.width - 44) / 2) + 'px';
-                    cat.style.top = Math.round(r.top + sy - 25) + 'px';
+                    mask.style.left = Math.round(r.left + sx + (r.width - 44) / 2) + 'px';
+                    mask.style.top = Math.round(r.top + sy - 25) + 'px';
                 } else if (mode === 'right') {
-                    cat.style.left = Math.round(r.right + sx - 11) + 'px';
-                    cat.style.top = Math.round(r.top + sy + (r.height - 36) / 2) + 'px';
+                    mask.style.left = Math.round(r.right + sx) + 'px';
+                    mask.style.top = Math.round(r.top + sy + (r.height - 44) / 2) + 'px';
                 } else {
-                    cat.style.left = Math.round(r.left + sx - 33) + 'px';
-                    cat.style.top = Math.round(r.top + sy + (r.height - 36) / 2) + 'px';
+                    mask.style.left = Math.round(r.left + sx - 25) + 'px';
+                    mask.style.top = Math.round(r.top + sy + (r.height - 44) / 2) + 'px';
                 }
 
                 void cat.offsetWidth;
-                cat.classList.add('is-peeking');
+                cat.style.transition = '';
+                mask.classList.add('is-peeking');
 
                 const stayMs = 2400;
                 setTimeout(function () {
-                    cat.classList.remove('is-peeking');
+                    mask.classList.remove('is-peeking');
                 }, stayMs);
 
                 setTimeout(peekOnce, stayMs + 5000);
