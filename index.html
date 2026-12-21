@@ -205,6 +205,26 @@
             document.getElementById("logo-anchor").href = MY_CONFIG.logo_link;
         });
     </script>
+    
+<style>
+@keyframes memexNeonPulse {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+    filter: drop-shadow(0 0 8px rgba(0, 255, 136, 0.55));
+  }
+  50% {
+    transform: translateY(-4px) scale(1.03);
+    filter: drop-shadow(0 0 20px rgba(0, 255, 136, 0.95));
+  }
+}
+
+.memex-logo-animated {
+  display: inline-block;
+  animation: memexNeonPulse 3s ease-in-out infinite;
+  will-change: transform, filter;
+}
+</style>
+    
 </head>
 <body>
 
@@ -638,16 +658,17 @@
                 </div>
                 
                 <!-- 🌐 НАСТОЯЩИЙ ОФИЦИАЛЬНЫЙ ЛОГОТИП ΜΣΜΣΧ НА ПРОЗРАЧНОМ ФОНЕ -->
-                <img src="https://wlakos.github.io/memex-exchange/logos/memex.png" -- на сайте нет картинки. 
-                     width="26" 
-                     height="26" 
-                     alt="memex"
-                     style="display: block; object-fit: contain; flex-shrink: 0; position: relative; z-index: 2;">
-                
-                <span style="font-family: system-ui, -apple-system, sans-serif; letter-spacing: 0.3px; position: relative; z-index: 2; color: #FFFFFF;">ΜΣΜΣΧ 🏆</span>
-            </a> 
+                <img src="https://wlakos.github.io/memex-exchange/logos/memex.png"
+     width="26"
+     height="26"
+     alt="MEMEX"
+     class="memex-logo-animated"
+     style="display: block; object-fit: contain; flex-shrink: 0; position: relative; z-index: 2;">
 
-                                   <!-- КНОПКА 1: RAYDIUM С НАСТОЯЩИМ ФИРМЕННЫМ ЛОГОТИПОМ -->
+<span style="font-family: system-ui, -apple-system, sans-serif; letter-spacing: 0.3px; position: relative; z-index: 2; color: #FFFFFF;">ΜΣΜΣΧ 🏆</span>
+</a>
+
+            <!-- КНОПКА 1: RAYDIUM С НАСТОЯЩИМ ФИРМЕННЫМ ЛОГОТИПОМ -->
             <a href="https://raydium.io/swap/?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=sol&referrer=3ntDiLs2kg8c7NdtBDvsRw3h5DiDQi3ajK5JPVZEdc6u" target="_blank" rel="noopener noreferrer" class="quick-stars-btn" style="margin-top: 12px;">
                 <!-- Слой анимированных разноцветных звезд при наведении -->
                 <div class="star-field">
