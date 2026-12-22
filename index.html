@@ -223,11 +223,11 @@
   animation: memexNeonFloat 4.2s ease-in-out infinite !important;
 }
 
-/* 2. Яркая фирменная молния с точным периодом 40 секунд для каждой кнопки */
-@keyframes sweepBeam40s {
+/* 2. Одиночный яркий пролёт молнии (длительность 1.8 сек по команде скрипта) */
+@keyframes singleLightningFlash {
   0% { left: -110%; opacity: 0; }
-  1.5% { opacity: 1; }
-  5.5% { left: 150%; opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
   100% { left: 150%; opacity: 0; }
 }
 
@@ -274,75 +274,47 @@
   z-index: 5 !important;
 }
 
-/* --- КАЖДАЯ КНОПКА ВСПЫХИВАЕТ РАЗ В 40 СЕК В СЛУЧАЙНОМ ПОРЯДКЕ --- */
+/* Запуск молнии при добавлении класса .fire-lightning */
+.fire-lightning::after {
+  animation: singleLightningFlash 1.8s ease-in-out forwards !important;
+}
 
-/* MEMEX: Яркий матричный неон (раз в 40 сек) */
+/* --- ФИРМЕННЫЕ ЦВЕТА МОЛНИЙ ДЛЯ КАЖДОЙ КНОПКИ --- */
 .btn-sweep-memex::after {
-  background: linear-gradient(120deg, transparent, rgba(0, 255, 136, 0.35), rgba(0, 255, 136, 0.68), transparent) !important;
-  animation: sweepBeam40s 40s ease-in-out 1.5s infinite !important;
+  background: linear-gradient(120deg, transparent, rgba(0, 255, 136, 0.35), rgba(0, 255, 136, 0.72), transparent) !important;
 }
-
-/* Raydium: Яркий фиолетово-бирюзовый разряд (раз в 40 сек) */
 .btn-lightning::after {
-  background: linear-gradient(120deg, transparent, rgba(194, 0, 251, 0.5), rgba(0, 240, 255, 0.75), transparent) !important;
-  animation: sweepBeam40s 40s ease-in-out 15.2s infinite !important;
+  background: linear-gradient(120deg, transparent, rgba(194, 0, 251, 0.5), rgba(0, 240, 255, 0.78), transparent) !important;
 }
-
-/* OKX Wallet: Яркий серебристо-лаймовый (раз в 40 сек) */
 .btn-glow-okx::after {
-  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.34), rgba(188, 255, 47, 0.58), transparent) !important;
-  animation: sweepBeam40s 40s ease-in-out 5.4s infinite !important;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.35), rgba(188, 255, 47, 0.6), transparent) !important;
 }
-
-/* SushiSwap: Яркий сакура-розовый и индиго (раз в 40 сек) */
 .btn-glow-sushi::after {
-  background: linear-gradient(120deg, transparent, rgba(250, 82, 160, 0.48), rgba(9, 147, 236, 0.68), transparent) !important;
-  animation: sweepBeam40s 40s ease-in-out 26.8s infinite !important;
+  background: linear-gradient(120deg, transparent, rgba(250, 82, 160, 0.48), rgba(9, 147, 236, 0.7), transparent) !important;
 }
-
-/* Aster: Яркий золотистый (раз в 40 сек) */
 .btn-glow-perp::after,
 .btn-sweep-aster::after {
-  background: linear-gradient(120deg, transparent, rgba(245, 180, 0, 0.45), rgba(255, 220, 100, 0.7), transparent) !important;
-  animation: sweepBeam40s 40s ease-in-out 9.1s infinite !important;
+  background: linear-gradient(120deg, transparent, rgba(245, 180, 0, 0.45), rgba(255, 220, 100, 0.72), transparent) !important;
 }
-
-/* edgeX: Яркий изумрудно-бирюзовый (раз в 40 сек) */
 .btn-sweep-edgex::after {
-  background: linear-gradient(120deg, transparent, rgba(0, 229, 168, 0.45), rgba(0, 180, 255, 0.68), transparent) !important;
-  animation: sweepBeam40s 40s ease-in-out 33.6s infinite !important;
+  background: linear-gradient(120deg, transparent, rgba(0, 229, 168, 0.45), rgba(0, 180, 255, 0.7), transparent) !important;
 }
-
-/* Swapzone: Яркий мятно-бирюзовый (раз в 40 сек) */
 .btn-sweep-swapzone::after,
 .btn-glow-swapzone::after {
   background: linear-gradient(120deg, transparent, rgba(24, 226, 153, 0.48), rgba(0, 194, 255, 0.75), transparent) !important;
-  animation: sweepBeam40s 40s ease-in-out 18.9s infinite !important;
 }
-
-/* OKchanger: Яркий оранжево-лазурный (раз в 40 сек) */
 .btn-glow-okchanger::after {
-  background: linear-gradient(120deg, transparent, rgba(255, 107, 0, 0.48), rgba(0, 163, 255, 0.7), transparent) !important;
-  animation: sweepBeam40s 40s ease-in-out 12.3s infinite !important;
+  background: linear-gradient(120deg, transparent, rgba(255, 107, 0, 0.48), rgba(0, 163, 255, 0.72), transparent) !important;
 }
-
-/* SwapSpace: Яркий сине-фиолетовый (раз в 40 сек) */
 .btn-glow-swapspace::after {
   background: linear-gradient(120deg, transparent, rgba(91, 82, 249, 0.5), rgba(0, 212, 255, 0.75), transparent) !important;
-  animation: sweepBeam40s 40s ease-in-out 29.5s infinite !important;
 }
-
-/* SimpleSwap: Яркий королевский синий (раз в 40 сек) */
 .btn-sweep-simpleswap::after {
   background: linear-gradient(120deg, transparent, rgba(15, 117, 252, 0.5), rgba(91, 164, 255, 0.78), transparent) !important;
-  animation: sweepBeam40s 40s ease-in-out 22.7s infinite !important;
 }
-
-/* Waybit / Bybit: Яркий янтарно-золотой (раз в 40 сек) */
 .btn-sweep-bybit::after,
 .btn-sweep-waybit::after {
   background: linear-gradient(120deg, transparent, rgba(247, 166, 0, 0.48), rgba(255, 208, 0, 0.75), transparent) !important;
-  animation: sweepBeam40s 40s ease-in-out 36.8s infinite !important;
 }
 
 /* --- 3. ДЕЛИКАТНАЯ ПОДСВЕТКА КОНТУРА (ПОЛОВИННАЯ ЯРКОСТЬ БЕЗ ИЗМЕНЕНИЙ) --- */
@@ -1610,5 +1582,65 @@
 </script>
 <!-- 🐱 КОНЕЦ МОДУЛЯ КОТА-ПАСХАЛКИ -->
         
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const selectors = [
+    ".btn-sweep-memex",
+    ".btn-lightning",
+    ".btn-glow-okx",
+    ".btn-glow-sushi",
+    ".btn-glow-perp",
+    ".btn-sweep-aster",
+    ".btn-sweep-edgex",
+    ".btn-sweep-swapzone",
+    ".btn-glow-swapzone",
+    ".btn-glow-okchanger",
+    ".btn-glow-swapspace",
+    ".btn-sweep-simpleswap",
+    ".btn-sweep-bybit",
+    ".btn-sweep-waybit"
+  ].join(", ");
+
+  const buttons = Array.from(document.querySelectorAll(selectors));
+  if (buttons.length === 0) return;
+
+  let queue = [];
+
+  // Функция перемешивания кнопок без повторов (алгоритм Фишера — Йетса)
+  function shuffleButtons() {
+    const arr = [...buttons];
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  function triggerNextLightning() {
+    // Если все кнопки уже показали молнию — формируем новый случайный круг
+    if (queue.length === 0) {
+      queue = shuffleButtons();
+    }
+
+    const btn = queue.pop();
+    btn.classList.remove("fire-lightning");
+    void btn.offsetWidth; // Сброс анимации для гарантированного запуска
+    btn.classList.add("fire-lightning");
+
+    // Убираем класс после завершения пролёта (через 2 сек)
+    setTimeout(() => {
+      btn.classList.remove("fire-lightning");
+    }, 2000);
+  }
+
+  // Первая случайная молния срабатывает через 2 секунды после открытия страницы
+  setTimeout(() => {
+    triggerNextLightning();
+    // Затем строго каждые 20 секунд срабатывает следующая неповторяющаяся кнопка
+    setInterval(triggerNextLightning, 20000);
+  }, 2000);
+});
+</script> 
+    
 </body>
 </html>
