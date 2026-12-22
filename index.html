@@ -207,20 +207,11 @@
     </script>
     
 <style>
-           /* 1. Парящая неоновая монета MEMEX (цикл 4.2 сек) */
+           /* 1. Парящая неоновая монета MEMEX */
 @keyframes memexNeonFloat {
-  0% {
-    top: 0px;
-    box-shadow: 0 0 6px rgba(0, 255, 136, 0.45);
-  }
-  50% {
-    top: -3px;
-    box-shadow: 0 0 16px rgba(0, 255, 136, 0.95), 0 0 26px rgba(0, 255, 136, 0.4);
-  }
-  100% {
-    top: 0px;
-    box-shadow: 0 0 6px rgba(0, 255, 136, 0.45);
-  }
+  0% { top: 0px; box-shadow: 0 0 6px rgba(0, 255, 136, 0.45); }
+  50% { top: -3px; box-shadow: 0 0 16px rgba(0, 255, 136, 0.95), 0 0 26px rgba(0, 255, 136, 0.4); }
+  100% { top: 0px; box-shadow: 0 0 6px rgba(0, 255, 136, 0.45); }
 }
 
 .memex-logo-animated {
@@ -229,78 +220,96 @@
   border-radius: 50%;
   image-rendering: -webkit-optimize-contrast;
   image-rendering: high-quality;
-  animation: memexNeonFloat 4.2s ease-in-out infinite;
+  animation: memexNeonFloat 4.2s ease-in-out infinite !important;
 }
 
-/* 2. Замедленная молния-блик для Raydium (раз в 8.5 сек) */
-@keyframes lightningSweep {
-  0% {
-    left: -100%;
-    opacity: 0;
-  }
-  6% {
-    opacity: 1;
-  }
-  18% {
-    left: 150%;
-    opacity: 0;
-  }
-  100% {
-    left: 150%;
-    opacity: 0;
-  }
+/* 2. Пробегающие световые лучи (с приоритетом !important) */
+@keyframes sweepBeam {
+  0% { left: -100%; opacity: 0; }
+  8% { opacity: 1; }
+  22% { left: 150%; opacity: 0; }
+  100% { left: 150%; opacity: 0; }
 }
 
-.btn-lightning {
-  position: relative;
-  overflow: hidden;
+.btn-sweep-memex,
+.btn-lightning,
+.btn-sweep-swapzone,
+.btn-sweep-simpleswap,
+.btn-sweep-waybit {
+  position: relative !important;
+  overflow: hidden !important;
 }
 
-.btn-lightning::after {
-  content: "";
-  position: absolute;
-  top: 0;
+.btn-sweep-memex::after,
+.btn-lightning::after,
+.btn-sweep-swapzone::after,
+.btn-sweep-simpleswap::after,
+.btn-sweep-waybit::after {
+  content: "" !important;
+  position: absolute !important;
+  top: 0 !important;
   left: -100%;
-  width: 55%;
-  height: 100%;
-  background: linear-gradient(
-    120deg,
-    transparent,
-    rgba(194, 0, 251, 0.35),
-    rgba(0, 240, 255, 0.55),
-    transparent
-  );
-  transform: skewX(-25deg);
-  pointer-events: none;
-  z-index: 1;
-  animation: lightningSweep 8.5s ease-in-out infinite;
+  width: 60% !important;
+  height: 100% !important;
+  transform: skewX(-25deg) !important;
+  pointer-events: none !important;
+  z-index: 5 !important; /* Поверх фона кнопки, но не мешает клику */
 }
 
-/* 3. Мягкое свечение рамки в цветах площадок */
+/* Цвета лучей для каждой кнопки */
+.btn-sweep-memex::after {
+  background: linear-gradient(120deg, transparent, rgba(0, 255, 136, 0.35), rgba(0, 255, 136, 0.7), transparent) !important;
+  animation: sweepBeam 7s ease-in-out 0s infinite !important;
+}
+.btn-lightning::after {
+  background: linear-gradient(120deg, transparent, rgba(194, 0, 251, 0.45), rgba(0, 240, 255, 0.7), transparent) !important;
+  animation: sweepBeam 8.5s ease-in-out 1.5s infinite !important;
+}
+.btn-sweep-swapzone::after {
+  background: linear-gradient(120deg, transparent, rgba(0, 180, 255, 0.35), rgba(0, 255, 200, 0.65), transparent) !important;
+  animation: sweepBeam 8.5s ease-in-out 3s infinite !important;
+}
+.btn-sweep-simpleswap::after {
+  background: linear-gradient(120deg, transparent, rgba(0, 102, 255, 0.4), rgba(77, 166, 255, 0.7), transparent) !important;
+  animation: sweepBeam 8.5s ease-in-out 4.5s infinite !important;
+}
+.btn-sweep-waybit::after {
+  background: linear-gradient(120deg, transparent, rgba(247, 166, 0, 0.35), rgba(255, 215, 0, 0.65), transparent) !important;
+  animation: sweepBeam 8.5s ease-in-out 6s infinite !important;
+}
+
+/* 3. Мягкие световые импульсы контура (с приоритетом !important) */
+@keyframes glowMemexBox {
+  0%, 100% { box-shadow: 0 0 6px rgba(0, 255, 136, 0.25); }
+  50% { box-shadow: 0 0 20px rgba(0, 255, 136, 0.75); }
+}
 @keyframes glowWhite {
   0%, 100% { box-shadow: 0 0 0px rgba(255, 255, 255, 0); }
-  50% { box-shadow: 0 0 12px rgba(255, 255, 255, 0.32); }
+  50% { box-shadow: 0 0 15px rgba(255, 255, 255, 0.45); }
 }
-
+@keyframes glowCyan {
+  0%, 100% { box-shadow: 0 0 0px rgba(0, 210, 255, 0); }
+  50% { box-shadow: 0 0 15px rgba(0, 210, 255, 0.5); }
+}
 @keyframes glowPink {
   0%, 100% { box-shadow: 0 0 0px rgba(250, 82, 160, 0); }
-  50% { box-shadow: 0 0 13px rgba(250, 82, 160, 0.42); }
+  50% { box-shadow: 0 0 15px rgba(250, 82, 160, 0.5); }
 }
-
 @keyframes glowGold {
   0%, 100% { box-shadow: 0 0 0px rgba(245, 180, 0, 0); }
-  50% { box-shadow: 0 0 13px rgba(245, 180, 0, 0.38); }
+  50% { box-shadow: 0 0 15px rgba(245, 180, 0, 0.5); }
 }
-
 @keyframes glowGreen {
   0%, 100% { box-shadow: 0 0 0px rgba(0, 255, 136, 0); }
-  50% { box-shadow: 0 0 12px rgba(0, 255, 136, 0.35); }
+  50% { box-shadow: 0 0 15px rgba(0, 255, 136, 0.5); }
 }
 
-.btn-glow-okx { animation: glowWhite 6s ease-in-out 1s infinite; }
-.btn-glow-sushi { animation: glowPink 6s ease-in-out 2.5s infinite; }
-.btn-glow-perp { animation: glowGold 6s ease-in-out 4s infinite; }
-.btn-glow-swap { animation: glowGreen 6s ease-in-out 5.2s infinite; }
+.btn-sweep-memex     { animation: glowMemexBox 4.2s ease-in-out infinite !important; }
+.btn-glow-okx        { animation: glowWhite 6s ease-in-out 1.0s infinite !important; }
+.btn-glow-okchanger  { animation: glowCyan  6s ease-in-out 2.0s infinite !important; }
+.btn-glow-sushi      { animation: glowPink  6s ease-in-out 3.0s infinite !important; }
+.btn-glow-perp       { animation: glowGold  6s ease-in-out 4.0s infinite !important; }
+.btn-glow-swapspace  { animation: glowGreen 6s ease-in-out 5.0s infinite !important; }
 </style>
     
 </head>
