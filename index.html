@@ -207,6 +207,7 @@
     </script>
     
 <style>
+           /* 1. Парящая неоновая монета MEMEX */
 @keyframes memexNeonFloat {
   0% {
     top: 0px;
@@ -228,7 +229,51 @@
   border-radius: 50%;
   image-rendering: -webkit-optimize-contrast;
   image-rendering: high-quality;
-  animation: memexNeonFloat 3.2s ease-in-out infinite;
+  animation: memexNeonFloat 4.2s ease-in-out infinite;
+}
+
+/* 2. Электрический блик-молния для кнопки Raydium */
+@keyframes lightningSweep {
+  0% {
+    left: -100%;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  35% {
+    left: 150%;
+    opacity: 0;
+  }
+  100% {
+    left: 150%;
+    opacity: 0;
+  }
+}
+
+.btn-lightning {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-lightning::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(194, 0, 251, 0.35),
+    rgba(0, 240, 255, 0.55),
+    transparent
+  );
+  transform: skewX(-25deg);
+  pointer-events: none;
+  z-index: 1;
+  animation: lightningSweep 5s ease-in-out infinite;
 }
 </style>
     
@@ -676,7 +721,7 @@
 </a>
 
             <!-- КНОПКА 1: RAYDIUM С НАСТОЯЩИМ ФИРМЕННЫМ ЛОГОТИПОМ -->
-            <a href="https://raydium.io/swap/?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=sol&referrer=3ntDiLs2kg8c7NdtBDvsRw3h5DiDQi3ajK5JPVZEdc6u" target="_blank" rel="noopener noreferrer" class="quick-stars-btn" style="margin-top: 12px;">
+            <a href="https://raydium.io/swap/?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=sol&referrer=3ntDiLs2kg8c7NdtBDvsRw3h5DiDQi3ajK5JPVZEdc6u" target="_blank" rel="noopener noreferrer" class="quick-stars-btn btn-lightning" style="margin-top: 12px;">
                 <!-- Слой анимированных разноцветных звезд при наведении -->
                 <div class="star-field">
                     <svg class="quick-star star-1" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4L12 0Z"/></svg>
