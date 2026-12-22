@@ -207,21 +207,28 @@
     </script>
     
 <style>
-@keyframes memexNeonPulse {
-  0%, 100% {
-    box-shadow: 0 0 6px rgba(0, 255, 136, 0.55), inset 0 0 4px rgba(0, 255, 136, 0.3);
+@keyframes memexNeonFloat {
+  0% {
+    top: 0px;
+    box-shadow: 0 0 6px rgba(0, 255, 136, 0.45);
   }
   50% {
-    box-shadow: 0 0 18px rgba(0, 255, 136, 1), 0 0 28px rgba(0, 255, 136, 0.45);
+    top: -3px;
+    box-shadow: 0 0 16px rgba(0, 255, 136, 0.95), 0 0 26px rgba(0, 255, 136, 0.4);
+  }
+  100% {
+    top: 0px;
+    box-shadow: 0 0 6px rgba(0, 255, 136, 0.45);
   }
 }
 
 .memex-logo-animated {
   display: block;
+  position: relative;
   border-radius: 50%;
   image-rendering: -webkit-optimize-contrast;
   image-rendering: high-quality;
-  animation: memexNeonPulse 2.6s ease-in-out infinite;
+  animation: memexNeonFloat 3.2s ease-in-out infinite;
 }
 </style>
     
