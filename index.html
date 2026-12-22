@@ -222,6 +222,15 @@
   }
 }
 
+@keyframes memexTextGlow {
+  0%, 100% {
+    text-shadow: 0 0 4px rgba(0, 255, 136, 0.25);
+  }
+  50% {
+    text-shadow: 0 0 12px rgba(0, 255, 136, 0.85), 0 0 22px rgba(0, 255, 136, 0.4);
+  }
+}
+
 .memex-logo-animated {
   display: block;
   position: relative;
@@ -229,6 +238,10 @@
   image-rendering: -webkit-optimize-contrast;
   image-rendering: high-quality;
   animation: memexNeonFloat 3.2s ease-in-out infinite;
+}
+
+.memex-text-glow {
+  animation: memexTextGlow 3.2s ease-in-out infinite;
 }
 </style>
     
