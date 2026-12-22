@@ -207,7 +207,7 @@
     </script>
     
 <style>
-/* 1. Парящая неоновая монета MEMEX */
+/* 1. Парящая неоновая монета MEMEX (оставляем как есть — плавно и чётко) */
 @keyframes memexNeonFloat {
   0% { top: 0px; box-shadow: 0 0 6px rgba(0, 255, 136, 0.45); }
   50% { top: -3px; box-shadow: 0 0 16px rgba(0, 255, 136, 0.95), 0 0 26px rgba(0, 255, 136, 0.4); }
@@ -223,11 +223,11 @@
   animation: memexNeonFloat 4.2s ease-in-out infinite !important;
 }
 
-/* 2. Общая механика пробегающего луча-молнии для ВСЕХ кнопок */
-@keyframes sweepBeam {
-  0% { left: -100%; opacity: 0; }
-  8% { opacity: 1; }
-  22% { left: 150%; opacity: 0; }
+/* 2. Плавный редкий луч-молния (без резкого мелькания) */
+@keyframes sweepBeamSlow {
+  0% { left: -110%; opacity: 0; }
+  4% { opacity: 0.85; }
+  14% { left: 150%; opacity: 0; }
   100% { left: 150%; opacity: 0; }
 }
 
@@ -266,107 +266,109 @@
   content: "" !important;
   position: absolute !important;
   top: 0 !important;
-  left: -100%;
-  width: 60% !important;
+  left: -110%;
+  width: 65% !important;
   height: 100% !important;
   transform: skewX(-25deg) !important;
   pointer-events: none !important;
   z-index: 5 !important;
 }
 
-/* --- ФИРМЕННЫЕ ЛУЧИ-МОЛНИИ ПО БРЕНДАМ (волна с задержкой) --- */
+/* --- РЕДКИЕ ФИРМЕННЫЕ ЛУЧИ В СЛУЧАЙНОМ ПОРЯДКЕ (разные циклы 15–22 сек + сбитые задержки) --- */
 
-/* MEMEX: Фирменный матричный неон (#00FF88) */
+/* MEMEX: Матричный неон (раз в 16 сек) */
 .btn-sweep-memex::after {
-  background: linear-gradient(120deg, transparent, rgba(0, 255, 136, 0.16), rgba(0, 255, 136, 0.36), transparent) !important;
-  animation: sweepBeam 8s ease-in-out 0s infinite !important;
+  background: linear-gradient(120deg, transparent, rgba(0, 255, 136, 0.14), rgba(0, 255, 136, 0.32), transparent) !important;
+  animation: sweepBeamSlow 16s ease-in-out 1.2s infinite !important;
 }
 
-/* Raydium: Фиолетово-бирюзовый градиент Solana (#C200FB -> #00F0FF) */
+/* Raydium: Фиолетово-бирюзовый (раз в 19 сек) */
 .btn-lightning::after {
-  background: linear-gradient(120deg, transparent, rgba(194, 0, 251, 0.42), rgba(0, 240, 255, 0.65), transparent) !important;
-  animation: sweepBeam 8.5s ease-in-out 0.8s infinite !important;
+  background: linear-gradient(120deg, transparent, rgba(194, 0, 251, 0.35), rgba(0, 240, 255, 0.55), transparent) !important;
+  animation: sweepBeamSlow 19s ease-in-out 6.4s infinite !important;
 }
 
-/* OKX Wallet: Фирменный ярко-белый/кислотно-лаймовый импульс (#FFFFFF / #BCFF2F) */
+/* OKX Wallet: Серебристо-лаймовый (раз в 21 сек) */
 .btn-glow-okx::after {
-  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.25), rgba(188, 255, 47, 0.45), transparent) !important;
-  animation: sweepBeam 8.5s ease-in-out 1.6s infinite !important;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.2), rgba(188, 255, 47, 0.38), transparent) !important;
+  animation: sweepBeamSlow 21s ease-in-out 2.8s infinite !important;
 }
 
-/* SushiSwap: Фирменный сакура-розовый и индиго (#FA52A0 -> #0993EC) */
+/* SushiSwap: Сакура-розовый и индиго (раз в 17.5 сек) */
 .btn-glow-sushi::after {
-  background: linear-gradient(120deg, transparent, rgba(250, 82, 160, 0.38), rgba(9, 147, 236, 0.55), transparent) !important;
-  animation: sweepBeam 8.5s ease-in-out 2.4s infinite !important;
+  background: linear-gradient(120deg, transparent, rgba(250, 82, 160, 0.32), rgba(9, 147, 236, 0.48), transparent) !important;
+  animation: sweepBeamSlow 17.5s ease-in-out 11.1s infinite !important;
 }
 
-/* Aster & edgeX: Фирменный янтарно-золотой и изумрудный перп-терминалов (#F5B400 / #00E5A8) */
+/* Aster: Золотистый (раз в 22 сек) */
 .btn-glow-perp::after,
 .btn-sweep-aster::after {
-  background: linear-gradient(120deg, transparent, rgba(245, 180, 0, 0.35), rgba(255, 220, 100, 0.6), transparent) !important;
-  animation: sweepBeam 8.5s ease-in-out 3.2s infinite !important;
-}
-.btn-sweep-edgex::after {
-  background: linear-gradient(120deg, transparent, rgba(0, 229, 168, 0.35), rgba(0, 180, 255, 0.55), transparent) !important;
-  animation: sweepBeam 8.5s ease-in-out 3.8s infinite !important;
+  background: linear-gradient(120deg, transparent, rgba(245, 180, 0, 0.3), rgba(255, 220, 100, 0.52), transparent) !important;
+  animation: sweepBeamSlow 22s ease-in-out 4.5s infinite !important;
 }
 
-/* Swapzone: Фирменный мятно-бирюзовый (#18E299 -> #00C2FF) */
+/* edgeX: Изумрудно-бирюзовый (раз в 18.5 сек) */
+.btn-sweep-edgex::after {
+  background: linear-gradient(120deg, transparent, rgba(0, 229, 168, 0.3), rgba(0, 180, 255, 0.48), transparent) !important;
+  animation: sweepBeamSlow 18.5s ease-in-out 14.3s infinite !important;
+}
+
+/* Swapzone: Мятно-бирюзовый (раз в 15.5 сек) */
 .btn-sweep-swapzone::after,
 .btn-glow-swapzone::after {
-  background: linear-gradient(120deg, transparent, rgba(24, 226, 153, 0.38), rgba(0, 194, 255, 0.65), transparent) !important;
-  animation: sweepBeam 8.5s ease-in-out 4.5s infinite !important;
+  background: linear-gradient(120deg, transparent, rgba(24, 226, 153, 0.32), rgba(0, 194, 255, 0.55), transparent) !important;
+  animation: sweepBeamSlow 15.5s ease-in-out 8.7s infinite !important;
 }
 
-/* OKchanger: Фирменный ярко-оранжевый и лазурный (#FF6B00 -> #00A3FF) */
+/* OKchanger: Оранжево-лазурный (раз в 20.5 сек) */
 .btn-glow-okchanger::after {
-  background: linear-gradient(120deg, transparent, rgba(255, 107, 0, 0.38), rgba(0, 163, 255, 0.58), transparent) !important;
-  animation: sweepBeam 8.5s ease-in-out 5.3s infinite !important;
+  background: linear-gradient(120deg, transparent, rgba(255, 107, 0, 0.32), rgba(0, 163, 255, 0.5), transparent) !important;
+  animation: sweepBeamSlow 20.5s ease-in-out 3.1s infinite !important;
 }
 
-/* SwapSpace: Фирменный сине-фиолетовый космический (#5B52F9 -> #00D4FF) */
+/* SwapSpace: Сине-фиолетовый (раз в 16.8 сек) */
 .btn-glow-swapspace::after {
-  background: linear-gradient(120deg, transparent, rgba(91, 82, 249, 0.42), rgba(0, 212, 255, 0.65), transparent) !important;
-  animation: sweepBeam 8.5s ease-in-out 6.1s infinite !important;
+  background: linear-gradient(120deg, transparent, rgba(91, 82, 249, 0.35), rgba(0, 212, 255, 0.55), transparent) !important;
+  animation: sweepBeamSlow 16.8s ease-in-out 12.6s infinite !important;
 }
 
-/* SimpleSwap: Фирменный королевский синий (#0F75FC -> #5BA4FF) */
+/* SimpleSwap: Королевский синий (раз в 19.7 сек) */
 .btn-sweep-simpleswap::after {
-  background: linear-gradient(120deg, transparent, rgba(15, 117, 252, 0.42), rgba(91, 164, 255, 0.7), transparent) !important;
-  animation: sweepBeam 8.5s ease-in-out 6.9s infinite !important;
+  background: linear-gradient(120deg, transparent, rgba(15, 117, 252, 0.35), rgba(91, 164, 255, 0.58), transparent) !important;
+  animation: sweepBeamSlow 19.7s ease-in-out 7.2s infinite !important;
 }
 
-/* Waybit / Bybit: Фирменный янтарно-золотой (#F7A600 -> #FFD000) */
+/* Waybit / Bybit: Янтарно-золотой (раз в 18.2 сек) */
 .btn-sweep-bybit::after,
 .btn-sweep-waybit::after {
-  background: linear-gradient(120deg, transparent, rgba(247, 166, 0, 0.4), rgba(255, 208, 0, 0.68), transparent) !important;
-  animation: sweepBeam 8.5s ease-in-out 7.7s infinite !important;
+  background: linear-gradient(120deg, transparent, rgba(247, 166, 0, 0.32), rgba(255, 208, 0, 0.55), transparent) !important;
+  animation: sweepBeamSlow 18.2s ease-in-out 15.4s infinite !important;
 }
 
-/* --- 3. ФИРМЕННЫЕ СВЕЧЕНИЯ КОНТУРА РАМКИ --- */
-@keyframes glowMemexBox      { 0%, 100% { box-shadow: 0 0 4px rgba(0, 255, 136, 0.14); } 50% { box-shadow: 0 0 12px rgba(0, 255, 136, 0.42); } }
-@keyframes glowRaydiumBox    { 0%, 100% { box-shadow: 0 0 0px rgba(194, 0, 251, 0); }    50% { box-shadow: 0 0 14px rgba(194, 0, 251, 0.48), 0 0 6px rgba(0, 240, 255, 0.3); } }
-@keyframes glowOkxBox        { 0%, 100% { box-shadow: 0 0 0px rgba(188, 255, 47, 0); }   50% { box-shadow: 0 0 14px rgba(255, 255, 255, 0.38), 0 0 8px rgba(188, 255, 47, 0.35); } }
-@keyframes glowSushiBox      { 0%, 100% { box-shadow: 0 0 0px rgba(250, 82, 160, 0); }   50% { box-shadow: 0 0 14px rgba(250, 82, 160, 0.48); } }
-@keyframes glowAsterBox      { 0%, 100% { box-shadow: 0 0 0px rgba(245, 180, 0, 0); }    50% { box-shadow: 0 0 14px rgba(245, 180, 0, 0.48); } }
-@keyframes glowEdgexBox      { 0%, 100% { box-shadow: 0 0 0px rgba(0, 229, 168, 0); }    50% { box-shadow: 0 0 14px rgba(0, 229, 168, 0.48); } }
-@keyframes glowSwapzoneBox   { 0%, 100% { box-shadow: 0 0 0px rgba(24, 226, 153, 0); }   50% { box-shadow: 0 0 15px rgba(24, 226, 153, 0.52); } }
-@keyframes glowOkchangerBox  { 0%, 100% { box-shadow: 0 0 0px rgba(255, 107, 0, 0); }    50% { box-shadow: 0 0 14px rgba(255, 107, 0, 0.48); } }
-@keyframes glowSwapspaceBox  { 0%, 100% { box-shadow: 0 0 0px rgba(91, 82, 249, 0); }    50% { box-shadow: 0 0 15px rgba(91, 82, 249, 0.52); } }
-@keyframes glowSimpleSwapBox { 0%, 100% { box-shadow: 0 0 0px rgba(15, 117, 252, 0); }   50% { box-shadow: 0 0 15px rgba(15, 117, 252, 0.52); } }
-@keyframes glowBybitBox      { 0%, 100% { box-shadow: 0 0 0px rgba(247, 166, 0, 0); }    50% { box-shadow: 0 0 15px rgba(247, 166, 0, 0.52); } }
+/* --- 3. ДЕЛИКАТНАЯ ПОДСВЕТКА КОНТУРА (ЯРКОСТЬ УМЕНЬШЕНА НА 50%) --- */
+@keyframes glowMemexBox      { 0%, 100% { box-shadow: 0 0 3px rgba(0, 255, 136, 0.08); } 50% { box-shadow: 0 0 10px rgba(0, 255, 136, 0.22); } }
+@keyframes glowRaydiumBox    { 0%, 100% { box-shadow: 0 0 0px rgba(194, 0, 251, 0); }    50% { box-shadow: 0 0 11px rgba(194, 0, 251, 0.24), 0 0 5px rgba(0, 240, 255, 0.16); } }
+@keyframes glowOkxBox        { 0%, 100% { box-shadow: 0 0 0px rgba(188, 255, 47, 0); }   50% { box-shadow: 0 0 11px rgba(255, 255, 255, 0.2), 0 0 6px rgba(188, 255, 47, 0.18); } }
+@keyframes glowSushiBox      { 0%, 100% { box-shadow: 0 0 0px rgba(250, 82, 160, 0); }   50% { box-shadow: 0 0 11px rgba(250, 82, 160, 0.24); } }
+@keyframes glowAsterBox      { 0%, 100% { box-shadow: 0 0 0px rgba(245, 180, 0, 0); }    50% { box-shadow: 0 0 11px rgba(245, 180, 0, 0.24); } }
+@keyframes glowEdgexBox      { 0%, 100% { box-shadow: 0 0 0px rgba(0, 229, 168, 0); }    50% { box-shadow: 0 0 11px rgba(0, 229, 168, 0.24); } }
+@keyframes glowSwapzoneBox   { 0%, 100% { box-shadow: 0 0 0px rgba(24, 226, 153, 0); }   50% { box-shadow: 0 0 11px rgba(24, 226, 153, 0.26); } }
+@keyframes glowOkchangerBox  { 0%, 100% { box-shadow: 0 0 0px rgba(255, 107, 0, 0); }    50% { box-shadow: 0 0 11px rgba(255, 107, 0, 0.24); } }
+@keyframes glowSwapspaceBox  { 0%, 100% { box-shadow: 0 0 0px rgba(91, 82, 249, 0); }    50% { box-shadow: 0 0 11px rgba(91, 82, 249, 0.26); } }
+@keyframes glowSimpleSwapBox { 0%, 100% { box-shadow: 0 0 0px rgba(15, 117, 252, 0); }   50% { box-shadow: 0 0 11px rgba(15, 117, 252, 0.26); } }
+@keyframes glowBybitBox      { 0%, 100% { box-shadow: 0 0 0px rgba(247, 166, 0, 0); }    50% { box-shadow: 0 0 11px rgba(247, 166, 0, 0.26); } }
 
-.btn-sweep-memex                        { animation: glowMemexBox 4.2s ease-in-out 0s infinite !important; }
-.btn-lightning                          { animation: glowRaydiumBox 8.5s ease-in-out 0.8s infinite !important; }
-.btn-glow-okx                           { animation: glowOkxBox 8.5s ease-in-out 1.6s infinite !important; }
-.btn-glow-sushi                         { animation: glowSushiBox 8.5s ease-in-out 2.4s infinite !important; }
-.btn-glow-perp, .btn-sweep-aster        { animation: glowAsterBox 8.5s ease-in-out 3.2s infinite !important; }
-.btn-sweep-edgex                        { animation: glowEdgexBox 8.5s ease-in-out 3.8s infinite !important; }
-.btn-sweep-swapzone, .btn-glow-swapzone { animation: glowSwapzoneBox 8.5s ease-in-out 4.5s infinite !important; }
-.btn-glow-okchanger                     { animation: glowOkchangerBox 8.5s ease-in-out 5.3s infinite !important; }
-.btn-glow-swapspace                     { animation: glowSwapspaceBox 8.5s ease-in-out 6.1s infinite !important; }
-.btn-sweep-simpleswap                   { animation: glowSimpleSwapBox 8.5s ease-in-out 6.9s infinite !important; }
-.btn-sweep-bybit, .btn-sweep-waybit     { animation: glowBybitBox 8.5s ease-in-out 7.7s infinite !important; }
+.btn-sweep-memex                        { animation: glowMemexBox 5.5s ease-in-out 0s infinite !important; }
+.btn-lightning                          { animation: glowRaydiumBox 11s ease-in-out 2.1s infinite !important; }
+.btn-glow-okx                           { animation: glowOkxBox 13s ease-in-out 5.4s infinite !important; }
+.btn-glow-sushi                         { animation: glowSushiBox 10.5s ease-in-out 1.3s infinite !important; }
+.btn-glow-perp, .btn-sweep-aster        { animation: glowAsterBox 14s ease-in-out 7.8s infinite !important; }
+.btn-sweep-edgex                        { animation: glowEdgexBox 12.2s ease-in-out 3.9s infinite !important; }
+.btn-sweep-swapzone, .btn-glow-swapzone { animation: glowSwapzoneBox 11.5s ease-in-out 6.2s infinite !important; }
+.btn-glow-okchanger                     { animation: glowOkchangerBox 13.5s ease-in-out 8.5s infinite !important; }
+.btn-glow-swapspace                     { animation: glowSwapspaceBox 10.8s ease-in-out 4.1s infinite !important; }
+.btn-sweep-simpleswap                   { animation: glowSimpleSwapBox 12.7s ease-in-out 9.3s infinite !important; }
+.btn-sweep-bybit, .btn-sweep-waybit     { animation: glowBybitBox 11.8s ease-in-out 2.7s infinite !important; }
 </style>
     
 </head>
