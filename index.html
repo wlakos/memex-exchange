@@ -207,7 +207,7 @@
     </script>
     
 <style>
-           /* 1. Парящая неоновая монета MEMEX */
+           /* 1. Парящая неоновая монета MEMEX (цикл 4.2 сек) */
 @keyframes memexNeonFloat {
   0% {
     top: 0px;
@@ -232,16 +232,16 @@
   animation: memexNeonFloat 4.2s ease-in-out infinite;
 }
 
-/* 2. Электрический блик-молния для кнопки Raydium */
+/* 2. Замедленная молния-блик для Raydium (раз в 8.5 сек) */
 @keyframes lightningSweep {
   0% {
     left: -100%;
     opacity: 0;
   }
-  15% {
+  6% {
     opacity: 1;
   }
-  35% {
+  18% {
     left: 150%;
     opacity: 0;
   }
@@ -261,7 +261,7 @@
   position: absolute;
   top: 0;
   left: -100%;
-  width: 60%;
+  width: 55%;
   height: 100%;
   background: linear-gradient(
     120deg,
@@ -273,8 +273,34 @@
   transform: skewX(-25deg);
   pointer-events: none;
   z-index: 1;
-  animation: lightningSweep 5s ease-in-out infinite;
+  animation: lightningSweep 8.5s ease-in-out infinite;
 }
+
+/* 3. Мягкое свечение рамки в цветах площадок */
+@keyframes glowWhite {
+  0%, 100% { box-shadow: 0 0 0px rgba(255, 255, 255, 0); }
+  50% { box-shadow: 0 0 12px rgba(255, 255, 255, 0.32); }
+}
+
+@keyframes glowPink {
+  0%, 100% { box-shadow: 0 0 0px rgba(250, 82, 160, 0); }
+  50% { box-shadow: 0 0 13px rgba(250, 82, 160, 0.42); }
+}
+
+@keyframes glowGold {
+  0%, 100% { box-shadow: 0 0 0px rgba(245, 180, 0, 0); }
+  50% { box-shadow: 0 0 13px rgba(245, 180, 0, 0.38); }
+}
+
+@keyframes glowGreen {
+  0%, 100% { box-shadow: 0 0 0px rgba(0, 255, 136, 0); }
+  50% { box-shadow: 0 0 12px rgba(0, 255, 136, 0.35); }
+}
+
+.btn-glow-okx { animation: glowWhite 6s ease-in-out 1s infinite; }
+.btn-glow-sushi { animation: glowPink 6s ease-in-out 2.5s infinite; }
+.btn-glow-perp { animation: glowGold 6s ease-in-out 4s infinite; }
+.btn-glow-swap { animation: glowGreen 6s ease-in-out 5.2s infinite; }
 </style>
     
 </head>
